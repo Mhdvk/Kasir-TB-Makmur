@@ -1,0 +1,555 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3960" height="860" viewBox="0 0 3960 860" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <rect width="3960" height="860" fill="#E7E5E4"/>
+
+  <!-- ================= FRAME 0: BERANDA ================= -->
+  <g id="0_Beranda" transform="translate(24,48)">
+    <text x="0" y="-14" font-size="15" font-weight="800" fill="#1C1917">0. Beranda</text>
+    <rect width="360" height="780" rx="12" fill="#FAF8F5" stroke="#1C1917" stroke-width="2"/>
+    <path d="M0 12 Q0 0 12 0 H348 Q360 0 360 12 V28 H0 Z" fill="#9A3412"/>
+    <text x="14" y="19" font-size="11" font-weight="700" fill="#FFFFFF">13:05</text>
+    <text x="346" y="19" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="end">Offline | [CONTOH DATA]</text>
+    <rect x="0" y="28" width="360" height="52" fill="#B45309"/>
+    <text x="16" y="60" font-size="18" font-weight="800" fill="#FFFFFF">Beranda</text>
+    <rect x="282" y="42" width="64" height="24" rx="6" fill="#FFFBEB" stroke="#FEF3C7"/>
+    <text x="314" y="58" font-size="11" font-weight="800" fill="#78350F" text-anchor="middle">Offline</text>
+
+    <!-- Store Box -->
+    <rect x="14" y="94" width="332" height="62" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+    <rect x="24" y="107" width="36" height="36" rx="6" fill="#FEF3C7" stroke="#B45309"/>
+    <text x="42" y="130" font-size="12" font-weight="800" fill="#78350F" text-anchor="middle">TB</text>
+    <text x="72" y="122" font-size="14" font-weight="800" fill="#1C1917">[NAMA TOKO]</text>
+    <text x="72" y="140" font-size="12" fill="#57534E">[ALAMAT TOKO]</text>
+    <rect x="286" y="113" width="48" height="24" rx="6" fill="#ECFDF5" stroke="#065F46"/>
+    <text x="310" y="129" font-size="11" font-weight="800" fill="#065F46" text-anchor="middle">Lokal</text>
+
+    <!-- Quick Stats -->
+    <text x="14" y="182" font-size="13" font-weight="700" fill="#1C1917">Ringkasan Cepat</text>
+    <rect x="14" y="192" width="104" height="92" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <rect x="48" y="202" width="36" height="32" rx="6" fill="#FEF3C7" stroke="#B45309"/>
+    <text x="66" y="256" font-size="20" font-weight="900" fill="#1C1917" text-anchor="middle">4</text>
+    <text x="66" y="274" font-size="12" font-weight="700" fill="#57534E" text-anchor="middle">Barang</text>
+
+    <rect x="128" y="192" width="104" height="92" rx="8" fill="#FFEDD5" stroke="#9A3412" stroke-width="2"/>
+    <rect x="162" y="202" width="36" height="32" rx="6" fill="#FFFFFF" stroke="#9A3412"/>
+    <text x="180" y="223" font-size="14" font-weight="900" fill="#9A3412" text-anchor="middle">!</text>
+    <text x="180" y="256" font-size="20" font-weight="900" fill="#9A3412" text-anchor="middle">2</text>
+    <text x="180" y="274" font-size="12" font-weight="700" fill="#9A3412" text-anchor="middle">Menipis</text>
+
+    <rect x="242" y="192" width="104" height="92" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+    <rect x="276" y="202" width="36" height="32" rx="6" fill="#FFFFFF" stroke="#065F46"/>
+    <text x="294" y="256" font-size="20" font-weight="900" fill="#065F46" text-anchor="middle">1</text>
+    <text x="294" y="274" font-size="12" font-weight="700" fill="#065F46" text-anchor="middle">Struk</text>
+
+    <!-- Menu Cepat (Thumb Zone) -->
+    <text x="14" y="492" font-size="13" font-weight="700" fill="#1C1917">Menu Cepat</text>
+    <rect x="14" y="502" width="160" height="92" rx="8" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+    <rect x="26" y="514" width="36" height="36" rx="6" fill="#9A3412" stroke="#FEF3C7"/>
+    <text x="44" y="538" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">+</text>
+    <text x="26" y="578" font-size="14" font-weight="800" fill="#FFFFFF">Tambah Barang</text>
+
+    <rect x="186" y="502" width="160" height="92" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <rect x="198" y="514" width="36" height="36" rx="6" fill="#FEF3C7" stroke="#B45309"/>
+    <text x="198" y="578" font-size="14" font-weight="800" fill="#1C1917">Daftar Stok</text>
+
+    <rect x="14" y="604" width="160" height="92" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <rect x="26" y="616" width="36" height="36" rx="6" fill="#FFFBEB" stroke="#B45309"/>
+    <text x="44" y="640" font-size="15" font-weight="900" fill="#78350F" text-anchor="middle">🚚</text>
+    <text x="26" y="680" font-size="14" font-weight="800" fill="#1C1917">Tarif Kirim</text>
+
+    <rect x="186" y="604" width="160" height="92" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <rect x="198" y="616" width="36" height="36" rx="6" fill="#FFEDD5" stroke="#9A3412"/>
+    <text x="216" y="640" font-size="15" font-weight="900" fill="#9A3412" text-anchor="middle">!</text>
+    <text x="198" y="680" font-size="14" font-weight="800" fill="#1C1917">Stok Menipis</text>
+
+    <!-- 3-Item Bottom Bar -->
+    <rect x="0" y="712" width="360" height="68" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <rect x="10" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="64" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Kasir</text>
+    <rect x="126" y="720" width="108" height="52" rx="6" fill="#B45309"/>
+    <text x="180" y="751" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">Beranda</text>
+    <rect x="242" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="296" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Stok</text>
+  </g>
+
+  <!-- ================= FRAME 1A: DAFTAR STOK (KEBAB) ================= -->
+  <g id="1A_Daftar_Stok_Kebab" transform="translate(416,48)">
+    <text x="0" y="-14" font-size="15" font-weight="800" fill="#1C1917">1A. Daftar Stok (Kebab Menu)</text>
+    <rect width="360" height="780" rx="12" fill="#FAF8F5" stroke="#1C1917" stroke-width="2"/>
+    <path d="M0 12 Q0 0 12 0 H348 Q360 0 360 12 V28 H0 Z" fill="#9A3412"/>
+    <text x="14" y="19" font-size="11" font-weight="700" fill="#FFFFFF">13:05</text>
+    <text x="346" y="19" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="end">Offline | [CONTOH DATA]</text>
+    <rect x="0" y="28" width="360" height="52" fill="#B45309"/>
+    <text x="16" y="60" font-size="18" font-weight="800" fill="#FFFFFF">Daftar Stok</text>
+    <rect x="264" y="40" width="82" height="28" rx="6" fill="#FFFBEB" stroke="#FEF3C7"/>
+    <text x="305" y="58" font-size="12" font-weight="800" fill="#78350F" text-anchor="middle">+ Barang</text>
+
+    <!-- Search -->
+    <rect x="0" y="80" width="360" height="66" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <text x="14" y="98" font-size="12" font-weight="700" fill="#1C1917">Cari Barang</text>
+    <rect x="14" y="104" width="332" height="34" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="26" y="126" font-size="12" fill="#57534E">Ketik semen, pasir, paku...</text>
+
+    <!-- Card 1: Semen (Low stock + Kebab Open) -->
+    <rect x="14" y="156" width="332" height="120" rx="8" fill="#FFEDD5" stroke="#9A3412" stroke-width="2"/>
+    <text x="26" y="180" font-size="14" font-weight="800" fill="#1C1917">Semen Portland 50kg</text>
+    <text x="26" y="198" font-size="12" fill="#57534E">Rp 65.000 / sak</text>
+    <rect x="26" y="208" width="138" height="22" rx="4" fill="#FFFFFF" stroke="#9A3412"/>
+    <text x="32" y="223" font-size="11" font-weight="800" fill="#9A3412">! Menipis (&lt;= 5 sak)</text>
+    <rect x="246" y="208" width="90" height="24" rx="6" fill="#FFFFFF" stroke="#9A3412"/>
+    <text x="291" y="224" font-size="12" font-weight="700" fill="#9A3412" text-anchor="middle">Stok: 4,5 sak</text>
+
+    <!-- Kebab Trigger & Popover -->
+    <rect x="308" y="166" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="322" y="184" font-size="15" font-weight="900" fill="#1C1917" text-anchor="middle">⋮</text>
+    <rect x="220" y="174" width="116" height="74" rx="6" fill="#FFFFFF" stroke="#1C1917" stroke-width="2" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.15))"/>
+    <rect x="224" y="178" width="108" height="32" rx="4" fill="#FFFBEB"/>
+    <text x="248" y="199" font-size="12" font-weight="700" fill="#78350F">✎ Ubah</text>
+    <rect x="224" y="212" width="108" height="32" rx="4" fill="#FEF2F2"/>
+    <text x="248" y="233" font-size="12" font-weight="800" fill="#B91C1C">🗑 Hapus</text>
+
+    <!-- Card 2: Pasir -->
+    <rect x="14" y="286" width="332" height="88" rx="8" fill="#FFEDD5" stroke="#9A3412" stroke-width="2"/>
+    <text x="26" y="310" font-size="14" font-weight="800" fill="#1C1917">Pasir Pasang</text>
+    <text x="26" y="328" font-size="12" fill="#57534E">Rp 280.000 / m3</text>
+    <rect x="26" y="338" width="138" height="22" rx="4" fill="#FFFFFF" stroke="#9A3412"/>
+    <text x="32" y="353" font-size="11" font-weight="800" fill="#9A3412">! Menipis (&lt;= 5 m3)</text>
+    <rect x="246" y="338" width="90" height="24" rx="6" fill="#FFFFFF" stroke="#9A3412"/>
+    <text x="291" y="354" font-size="12" font-weight="700" fill="#9A3412" text-anchor="middle">Stok: 2,0 m3</text>
+    <rect x="308" y="296" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="322" y="314" font-size="15" font-weight="900" fill="#1C1917" text-anchor="middle">⋮</text>
+
+    <!-- Card 3: Paku -->
+    <rect x="14" y="384" width="332" height="88" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="26" y="408" font-size="14" font-weight="800" fill="#1C1917">Paku Payung 7cm</text>
+    <text x="26" y="426" font-size="12" fill="#57534E">Rp 40.000 / kg</text>
+    <text x="26" y="452" font-size="11" fill="#57534E">Stok aman</text>
+    <rect x="240" y="436" width="96" height="24" rx="6" fill="#FFFBEB" stroke="#B45309"/>
+    <text x="288" y="452" font-size="12" font-weight="700" fill="#78350F" text-anchor="middle">Stok: 18,5 kg</text>
+    <rect x="308" y="394" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="322" y="412" font-size="15" font-weight="900" fill="#1C1917" text-anchor="middle">⋮</text>
+
+    <!-- Bottom Nav -->
+    <rect x="0" y="712" width="360" height="68" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <rect x="10" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="64" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Kasir</text>
+    <rect x="126" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="180" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Beranda</text>
+    <rect x="242" y="720" width="108" height="52" rx="6" fill="#B45309"/>
+    <text x="296" y="751" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">Stok</text>
+  </g>
+
+  <!-- ================= FRAME 1B: DAFTAR STOK (KOSONG) ================= -->
+  <g id="1B_Daftar_Stok_Empty" transform="translate(808,48)">
+    <text x="0" y="-14" font-size="15" font-weight="800" fill="#1C1917">1B. Stok Kosong (Empty State)</text>
+    <rect width="360" height="780" rx="12" fill="#FAF8F5" stroke="#1C1917" stroke-width="2"/>
+    <path d="M0 12 Q0 0 12 0 H348 Q360 0 360 12 V28 H0 Z" fill="#9A3412"/>
+    <rect x="0" y="28" width="360" height="52" fill="#B45309"/>
+    <text x="16" y="60" font-size="18" font-weight="800" fill="#FFFFFF">Daftar Stok</text>
+
+    <!-- Empty State Box -->
+    <rect x="14" y="240" width="332" height="190" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <rect x="162" y="260" width="36" height="36" rx="6" fill="#FFFBEB" stroke="#B45309"/>
+    <text x="180" y="324" font-size="15" font-weight="800" fill="#1C1917" text-anchor="middle">Tidak ada barang</text>
+    <text x="180" y="348" font-size="12" fill="#57534E" text-anchor="middle">Katalog kosong. Ketuk "+ Tambah Barang" di bawah.</text>
+    <rect x="70" y="370" width="220" height="42" rx="6" fill="#B45309"/>
+    <text x="180" y="396" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">+ Tambah Barang Pertama</text>
+
+    <!-- Bottom Nav -->
+    <rect x="0" y="712" width="360" height="68" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <rect x="10" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="64" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Kasir</text>
+    <rect x="126" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="180" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Beranda</text>
+    <rect x="242" y="720" width="108" height="52" rx="6" fill="#B45309"/>
+    <text x="296" y="751" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">Stok</text>
+  </g>
+
+  <!-- ================= FRAME 2: FORM BARANG ================= -->
+  <g id="2_Form_Barang" transform="translate(1200,48)">
+    <text x="0" y="-14" font-size="15" font-weight="800" fill="#1C1917">2. Form Barang (Halaman Penuh)</text>
+    <rect width="360" height="780" rx="12" fill="#FAF8F5" stroke="#1C1917" stroke-width="2"/>
+    <path d="M0 12 Q0 0 12 0 H348 Q360 0 360 12 V28 H0 Z" fill="#9A3412"/>
+    <rect x="0" y="28" width="360" height="52" fill="#B45309"/>
+    <rect x="14" y="37" width="84" height="34" rx="6" fill="#FFFBEB"/>
+    <text x="56" y="59" font-size="13" font-weight="800" fill="#78350F" text-anchor="middle">&lt; Beranda</text>
+    <text x="346" y="60" font-size="17" font-weight="800" fill="#FFFFFF" text-anchor="end">Tambah Barang</text>
+
+    <!-- Inputs -->
+    <text x="16" y="106" font-size="12" font-weight="700" fill="#1C1917">Nama Barang</text>
+    <rect x="16" y="114" width="328" height="42" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="26" y="140" font-size="13" fill="#1C1917">Semen Portland 50kg</text>
+
+    <text x="16" y="180" font-size="12" font-weight="700" fill="#1C1917">Harga Jual (Rp)</text>
+    <rect x="16" y="188" width="158" height="42" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="26" y="214" font-size="13" fill="#1C1917">65000</text>
+
+    <text x="186" y="180" font-size="12" font-weight="700" fill="#1C1917">Harga Modal (Rp)</text>
+    <rect x="186" y="188" width="158" height="42" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="196" y="214" font-size="13" fill="#1C1917">58000</text>
+    <text x="16" y="246" font-size="11" fill="#57534E">Harga Modal rahasia, tidak tampil di Kasir &amp; Struk.</text>
+
+    <text x="16" y="280" font-size="12" font-weight="700" fill="#1C1917">Stok</text>
+    <rect x="16" y="288" width="158" height="42" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="26" y="315" font-size="13" fill="#1C1917">4,5</text>
+
+    <text x="186" y="280" font-size="12" font-weight="700" fill="#1C1917">Satuan</text>
+    <rect x="186" y="288" width="158" height="42" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="198" y="315" font-size="13" fill="#1C1917">sak</text>
+
+    <text x="16" y="358" font-size="12" font-weight="700" fill="#1C1917">Pilih Satuan Cepat</text>
+    <rect x="16" y="368" width="48" height="38" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+    <text x="40" y="392" font-size="12" font-weight="700" fill="#78350F" text-anchor="middle">sak</text>
+    <rect x="72" y="368" width="48" height="38" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+    <text x="96" y="392" font-size="12" font-weight="700" fill="#1C1917" text-anchor="middle">kg</text>
+    <rect x="128" y="368" width="48" height="38" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+    <text x="152" y="392" font-size="12" font-weight="700" fill="#1C1917" text-anchor="middle">m</text>
+    <rect x="184" y="368" width="48" height="38" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+    <text x="208" y="392" font-size="12" font-weight="700" fill="#1C1917" text-anchor="middle">m3</text>
+    <rect x="240" y="368" width="48" height="38" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+    <text x="264" y="392" font-size="12" font-weight="700" fill="#1C1917" text-anchor="middle">btg</text>
+    <rect x="296" y="368" width="48" height="38" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+    <text x="320" y="392" font-size="12" font-weight="700" fill="#1C1917" text-anchor="middle">pcs</text>
+    <text x="16" y="432" font-size="11" fill="#57534E">Stok &lt;= 5 otomatis ditandai Menipis oleh SQLite lokal.</text>
+
+    <!-- Bottom Action Bar -->
+    <rect x="0" y="712" width="360" height="68" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <rect x="14" y="722" width="160" height="46" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="94" y="750" font-size="14" font-weight="700" fill="#1C1917" text-anchor="middle">Batal</text>
+    <rect x="186" y="722" width="160" height="46" rx="6" fill="#B45309"/>
+    <text x="266" y="750" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">Simpan</text>
+  </g>
+
+  <!-- ================= FRAME 3A: KASIR (BAWA SENDIRI) ================= -->
+  <g id="3A_Kasir_Bawa_Sendiri" transform="translate(1592,48)">
+    <text x="0" y="-14" font-size="15" font-weight="800" fill="#1C1917">3A. Kasir (Bawa Sendiri)</text>
+    <rect width="360" height="780" rx="12" fill="#FAF8F5" stroke="#1C1917" stroke-width="2"/>
+    <path d="M0 12 Q0 0 12 0 H348 Q360 0 360 12 V28 H0 Z" fill="#9A3412"/>
+    <rect x="0" y="28" width="360" height="52" fill="#B45309"/>
+    <text x="16" y="60" font-size="18" font-weight="800" fill="#FFFFFF">Kasir</text>
+    <rect x="282" y="42" width="64" height="24" rx="6" fill="#FFFBEB"/>
+    <text x="314" y="58" font-size="11" font-weight="800" fill="#78350F" text-anchor="middle">2 Item</text>
+
+    <!-- Search Bar -->
+    <rect x="0" y="80" width="360" height="62" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <rect x="14" y="92" width="332" height="36" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="26" y="115" font-size="12" fill="#57534E">Cari nama barang...</text>
+
+    <!-- Delivery Toggle Segment -->
+    <rect x="14" y="150" width="332" height="46" rx="6" fill="#E7E5E4" stroke="#78716C"/>
+    <rect x="18" y="154" width="160" height="38" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+    <text x="98" y="178" font-size="13" font-weight="800" fill="#B45309" text-anchor="middle">🛍 Bawa Sendiri</text>
+    <rect x="182" y="154" width="160" height="38" rx="6" fill="transparent"/>
+    <text x="262" y="178" font-size="13" font-weight="700" fill="#57534E" text-anchor="middle">🚚 Kirim Armada</text>
+
+    <!-- Cart Line 1 -->
+    <rect x="14" y="208" width="332" height="100" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="26" y="232" font-size="14" font-weight="800" fill="#1C1917">Semen Portland 50kg</text>
+    <text x="26" y="250" font-size="12" fill="#57534E">Rp 65.000/sak | Stok: 4,5</text>
+    <rect x="26" y="260" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="44" y="283" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">-</text>
+    <rect x="68" y="260" width="56" height="36" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="96" y="283" font-size="14" font-weight="800" fill="#1C1917" text-anchor="middle">2,5</text>
+    <rect x="130" y="260" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="148" y="283" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">+</text>
+    <rect x="172" y="260" width="44" height="36" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+    <text x="194" y="283" font-size="12" font-weight="800" fill="#78350F" text-anchor="middle">+0,5</text>
+    <text x="334" y="284" font-size="14" font-weight="800" fill="#1C1917" text-anchor="end">Rp 162.500</text>
+
+    <!-- Cart Line 2 -->
+    <rect x="14" y="318" width="332" height="100" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="26" y="342" font-size="14" font-weight="800" fill="#1C1917">Paku Payung 7cm</text>
+    <text x="26" y="360" font-size="12" fill="#57534E">Rp 40.000/kg | Stok: 18,5</text>
+    <rect x="26" y="370" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="44" y="393" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">-</text>
+    <rect x="68" y="370" width="56" height="36" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="96" y="393" font-size="14" font-weight="800" fill="#1C1917" text-anchor="middle">0,5</text>
+    <rect x="130" y="370" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="148" y="393" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">+</text>
+    <text x="334" y="394" font-size="14" font-weight="800" fill="#1C1917" text-anchor="end">Rp 20.000</text>
+
+    <!-- Pinned Checkout -->
+    <rect x="0" y="616" width="360" height="96" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <text x="14" y="644" font-size="13" font-weight="700" fill="#57534E">Total</text>
+    <text x="346" y="646" font-size="20" font-weight="900" fill="#1C1917" text-anchor="end">Rp 182.500</text>
+    <rect x="14" y="656" width="332" height="46" rx="6" fill="#B45309"/>
+    <text x="180" y="684" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Bayar Rp 182.500</text>
+
+    <!-- Bottom Nav -->
+    <rect x="0" y="712" width="360" height="68" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <rect x="10" y="720" width="108" height="52" rx="6" fill="#B45309"/>
+    <text x="64" y="751" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">Kasir</text>
+    <rect x="126" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="180" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Beranda</text>
+    <rect x="242" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="296" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Stok</text>
+  </g>
+
+  <!-- ================= FRAME 3B: KASIR (KIRIM ARMADA + OVERRIDE) ================= -->
+  <g id="3B_Kasir_Kirim_Radius" transform="translate(1984,48)">
+    <text x="0" y="-14" font-size="15" font-weight="800" fill="#1C1917">3B. Kasir (Kirim + Ubah Ongkir)</text>
+    <rect width="360" height="780" rx="12" fill="#FAF8F5" stroke="#1C1917" stroke-width="2"/>
+    <path d="M0 12 Q0 0 12 0 H348 Q360 0 360 12 V28 H0 Z" fill="#9A3412"/>
+    <rect x="0" y="28" width="360" height="52" fill="#B45309"/>
+    <text x="16" y="60" font-size="18" font-weight="800" fill="#FFFFFF">Kasir</text>
+    <rect x="282" y="42" width="64" height="24" rx="6" fill="#FFFBEB"/>
+    <text x="314" y="58" font-size="11" font-weight="800" fill="#78350F" text-anchor="middle">2 Item</text>
+
+    <!-- Delivery Toggle Segment (Active Kirim) -->
+    <rect x="14" y="86" width="332" height="44" rx="6" fill="#E7E5E4" stroke="#78716C"/>
+    <rect x="18" y="90" width="160" height="36" rx="6" fill="transparent"/>
+    <text x="98" y="113" font-size="13" font-weight="700" fill="#57534E" text-anchor="middle">🛍 Bawa Sendiri</text>
+    <rect x="182" y="90" width="160" height="36" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+    <text x="262" y="113" font-size="13" font-weight="800" fill="#B45309" text-anchor="middle">🚚 Kirim Armada</text>
+
+    <!-- Delivery Card (Address + Radius + Override Option) -->
+    <rect x="14" y="138" width="332" height="152" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+    <text x="24" y="156" font-size="11" font-weight="700" fill="#78350F">📍 Alamat Kirim / Proyek</text>
+    <text x="280" y="156" font-size="10" font-weight="700" fill="#B45309">⚙ Atur Tarif</text>
+    <rect x="24" y="162" width="312" height="32" rx="6" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="32" y="183" font-size="12" fill="#1C1917">Jl. Raya Cempaka No. 42 (Proyek Ruko)</text>
+
+    <text x="24" y="210" font-size="11" font-weight="700" fill="#78350F">Jarak Radius dari Toko</text>
+    <rect x="24" y="216" width="48" height="30" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="48" y="235" font-size="11" font-weight="700" fill="#1C1917" text-anchor="middle">3 km</text>
+    <rect x="76" y="216" width="48" height="30" rx="4" fill="#B45309"/>
+    <text x="100" y="235" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">5 km</text>
+    <rect x="128" y="216" width="48" height="30" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="152" y="235" font-size="11" font-weight="700" fill="#1C1917" text-anchor="middle">10 km</text>
+    <rect x="180" y="216" width="48" height="30" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="204" y="235" font-size="11" font-weight="700" fill="#1C1917" text-anchor="middle">15 km</text>
+    <rect x="250" y="216" width="54" height="30" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="277" y="235" font-size="12" font-weight="800" fill="#1C1917" text-anchor="middle">5</text>
+    <text x="312" y="235" font-size="12" font-weight="700" fill="#78350F">km</text>
+
+    <!-- Ongkir Result Badge with Ubah Button -->
+    <rect x="24" y="252" width="312" height="32" rx="6" fill="#FFFFFF" stroke="#B45309"/>
+    <text x="34" y="272" font-size="13" font-weight="900" fill="#B45309">Rp 35.000</text>
+    <rect x="106" y="258" width="54" height="20" rx="4" fill="#ECFDF5" stroke="#065F46"/>
+    <text x="133" y="272" font-size="10" font-weight="800" fill="#065F46" text-anchor="middle">Otomatis</text>
+    <rect x="274" y="258" width="56" height="20" rx="4" fill="#FFFBEB" stroke="#B45309"/>
+    <text x="302" y="272" font-size="10" font-weight="800" fill="#78350F" text-anchor="middle">✎ Ubah</text>
+
+    <!-- Compact Cart Preview -->
+    <rect x="14" y="298" width="332" height="64" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="1.5"/>
+    <text x="24" y="322" font-size="13" font-weight="800" fill="#1C1917">Semen 50kg (2,5 sak)</text>
+    <text x="334" y="322" font-size="13" font-weight="800" fill="#1C1917" text-anchor="end">Rp 162.500</text>
+    <text x="24" y="346" font-size="12" fill="#57534E">Paku Payung 7cm (0,5 kg)</text>
+    <text x="334" y="346" font-size="12" fill="#57534E" text-anchor="end">Rp 20.000</text>
+
+    <!-- Pinned Checkout Dock with Breakdown -->
+    <rect x="0" y="600" width="360" height="112" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <text x="14" y="620" font-size="12" fill="#57534E">Subtotal Barang:</text>
+    <text x="346" y="620" font-size="12" fill="#1C1917" text-anchor="end">Rp 182.500</text>
+    <text x="14" y="638" font-size="12" fill="#57534E">Ongkos Kirim (5 km):</text>
+    <text x="346" y="638" font-size="12" font-weight="700" fill="#B45309" text-anchor="end">Rp 35.000</text>
+    <line x1="14" y1="644" x2="346" y2="644" stroke="#78716C" stroke-dasharray="3,3"/>
+    <text x="14" y="662" font-size="13" font-weight="800" fill="#1C1917">Total Tagihan</text>
+    <text x="346" y="662" font-size="17" font-weight="900" fill="#1C1917" text-anchor="end">Rp 217.500</text>
+    <rect x="14" y="670" width="332" height="42" rx="6" fill="#B45309"/>
+    <text x="180" y="696" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">Bayar Rp 217.500</text>
+
+    <!-- Bottom Nav -->
+    <rect x="0" y="712" width="360" height="68" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <rect x="10" y="720" width="108" height="52" rx="6" fill="#B45309"/>
+    <text x="64" y="751" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">Kasir</text>
+    <rect x="126" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="180" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Beranda</text>
+    <rect x="242" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="296" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Stok</text>
+  </g>
+
+  <!-- ================= FRAME 3C: ERROR QTY > STOK ================= -->
+  <g id="3C_Error_Qty_Stok" transform="translate(2376,48)">
+    <text x="0" y="-14" font-size="15" font-weight="800" fill="#1C1917">3C. Error (Qty Melebihi Stok)</text>
+    <rect width="360" height="780" rx="12" fill="#FAF8F5" stroke="#1C1917" stroke-width="2"/>
+    <path d="M0 12 Q0 0 12 0 H348 Q360 0 360 12 V28 H0 Z" fill="#9A3412"/>
+    <rect x="0" y="28" width="360" height="52" fill="#B45309"/>
+    <text x="16" y="60" font-size="18" font-weight="800" fill="#FFFFFF">Kasir</text>
+
+    <rect x="14" y="102" width="332" height="194" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+    <text x="26" y="126" font-size="14" font-weight="800" fill="#1C1917">Semen Portland 50kg</text>
+    <text x="26" y="144" font-size="12" fill="#57534E">Rp 65.000/sak | Stok: 4,5</text>
+    <rect x="26" y="156" width="38" height="38" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="45" y="180" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">-</text>
+    <rect x="70" y="156" width="60" height="38" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+    <text x="100" y="180" font-size="14" font-weight="800" fill="#B91C1C" text-anchor="middle">6,0</text>
+    <rect x="136" y="156" width="38" height="38" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="155" y="180" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">+</text>
+    <rect x="26" y="204" width="308" height="80" rx="6" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+    <text x="36" y="224" font-size="12" font-weight="800" fill="#B91C1C">Melebihi stok! Sisa 4,5 sak (diminta 6).</text>
+    <rect x="36" y="236" width="288" height="38" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+    <text x="180" y="260" font-size="13" font-weight="700" fill="#78350F" text-anchor="middle">Pakai Maks (4,5 sak)</text>
+
+    <rect x="0" y="616" width="360" height="96" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <text x="14" y="644" font-size="13" font-weight="700" fill="#57534E">Total</text>
+    <text x="346" y="646" font-size="20" font-weight="900" fill="#1C1917" text-anchor="end">Rp 410.000</text>
+    <rect x="14" y="656" width="332" height="46" rx="6" fill="#E7E5E4" stroke="#78716C" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="180" y="684" font-size="14" font-weight="800" fill="#57534E" text-anchor="middle">Stok Tidak Cukup</text>
+
+    <!-- Bottom Nav -->
+    <rect x="0" y="712" width="360" height="68" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <rect x="10" y="720" width="108" height="52" rx="6" fill="#B45309"/>
+    <text x="64" y="751" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">Kasir</text>
+    <rect x="126" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="180" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Beranda</text>
+    <rect x="242" y="720" width="108" height="52" rx="6" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="296" y="751" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Stok</text>
+  </g>
+
+  <!-- ================= FRAME 4: BAYAR TUNAI ================= -->
+  <g id="4_Bayar_Tunai" transform="translate(2768,48)">
+    <text x="0" y="-14" font-size="15" font-weight="800" fill="#1C1917">4. Bayar Tunai (Termasuk Ongkir)</text>
+    <rect width="360" height="780" rx="12" fill="#FAF8F5" stroke="#1C1917" stroke-width="2"/>
+    <path d="M0 12 Q0 0 12 0 H348 Q360 0 360 12 V28 H0 Z" fill="#9A3412"/>
+    <rect x="0" y="28" width="360" height="52" fill="#B45309"/>
+    <rect x="14" y="37" width="84" height="34" rx="6" fill="#FFFBEB"/>
+    <text x="56" y="59" font-size="13" font-weight="800" fill="#78350F" text-anchor="middle">&lt; Kasir</text>
+    <text x="346" y="60" font-size="17" font-weight="800" fill="#FFFFFF" text-anchor="end">Bayar Tunai</text>
+
+    <!-- Cash Summary with Ongkir -->
+    <rect x="14" y="96" width="332" height="114" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+    <text x="26" y="118" font-size="11" fill="#78350F">Barang: Rp 182.500 | Ongkir: Rp 35.000</text>
+    <text x="26" y="142" font-size="13" font-weight="700" fill="#78350F">Total Tagihan</text>
+    <text x="334" y="144" font-size="20" font-weight="900" fill="#78350F" text-anchor="end">Rp 217.500</text>
+    <rect x="24" y="160" width="312" height="36" rx="6" fill="#ECFDF5" stroke="#065F46"/>
+    <text x="34" y="183" font-size="13" font-weight="700" fill="#065F46">Kembali</text>
+    <text x="326" y="183" font-size="16" font-weight="900" fill="#065F46" text-anchor="end">Rp 32.500</text>
+
+    <text x="14" y="232" font-size="12" font-weight="700" fill="#1C1917">Uang Diterima (Rp)</text>
+    <rect x="14" y="240" width="332" height="44" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="26" y="268" font-size="16" font-weight="800" fill="#1C1917">250.000</text>
+
+    <rect x="14" y="296" width="162" height="42" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="95" y="322" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Pas Rp 217.500</text>
+    <rect x="184" y="296" width="162" height="42" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="265" y="322" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Rp 220.000</text>
+    <rect x="14" y="346" width="162" height="42" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+    <text x="95" y="372" font-size="13" font-weight="800" fill="#78350F" text-anchor="middle">Rp 250.000</text>
+    <rect x="184" y="346" width="162" height="42" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="265" y="372" font-size="13" font-weight="700" fill="#1C1917" text-anchor="middle">Rp 300.000</text>
+
+    <!-- Keypad Block -->
+    <rect x="14" y="400" width="332" height="196" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+    <text x="180" y="500" font-size="14" font-weight="700" fill="#57534E" text-anchor="middle">[Keypad 3x4: 1-9, 000, 0, Hapus]</text>
+
+    <rect x="0" y="712" width="360" height="68" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <rect x="14" y="722" width="332" height="46" rx="6" fill="#B45309"/>
+    <text x="180" y="750" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Konfirmasi &amp; Struk</text>
+  </g>
+
+  <!-- ================= FRAME 5: STRUK INVOICE ================= -->
+  <g id="5_Struk_Invoice" transform="translate(3160,48)">
+    <text x="0" y="-14" font-size="15" font-weight="800" fill="#1C1917">5. Struk (Rincian Ongkir &amp; Alamat)</text>
+    <rect width="360" height="780" rx="12" fill="#FAF8F5" stroke="#1C1917" stroke-width="2"/>
+    <path d="M0 12 Q0 0 12 0 H348 Q360 0 360 12 V28 H0 Z" fill="#9A3412"/>
+    <rect x="0" y="28" width="360" height="52" fill="#B45309"/>
+    <rect x="14" y="37" width="96" height="34" rx="6" fill="#FFFBEB"/>
+    <text x="62" y="59" font-size="13" font-weight="800" fill="#78350F" text-anchor="middle">&lt; Beranda</text>
+    <text x="186" y="60" font-size="17" font-weight="800" fill="#FFFFFF" text-anchor="middle">Struk</text>
+    <rect x="284" y="42" width="62" height="24" rx="6" fill="#ECFDF5" stroke="#065F46"/>
+    <text x="315" y="58" font-size="11" font-weight="800" fill="#065F46" text-anchor="middle">Lunas</text>
+
+    <!-- Thermal Receipt Paper -->
+    <rect x="18" y="96" width="324" height="470" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"/>
+    <rect x="120" y="110" width="120" height="30" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="180" y="130" font-size="12" font-weight="800" fill="#78350F" text-anchor="middle">[LOGO TOKO]</text>
+    <text x="180" y="158" font-size="14" font-weight="800" fill="#1C1917" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">[NAMA TOKO]</text>
+    <text x="180" y="174" font-size="12" fill="#57534E" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">[ALAMAT TOKO]</text>
+    <line x1="30" y1="186" x2="330" y2="186" stroke="#1C1917" stroke-dasharray="4,4"/>
+
+    <text x="30" y="204" font-size="12" fill="#1C1917" font-family="ui-monospace, Consolas, monospace">Tgl:</text>
+    <text x="330" y="204" font-size="12" fill="#1C1917" text-anchor="end" font-family="ui-monospace, Consolas, monospace">24/11/2026 13:05 WIB</text>
+    <text x="30" y="222" font-size="12" fill="#1C1917" font-family="ui-monospace, Consolas, monospace">ID:</text>
+    <text x="330" y="222" font-size="12" fill="#1C1917" text-anchor="end" font-family="ui-monospace, Consolas, monospace">TRX-20261124-0001</text>
+    <line x1="30" y1="232" x2="330" y2="232" stroke="#1C1917" stroke-dasharray="4,4"/>
+
+    <text x="30" y="252" font-size="12" font-weight="800" fill="#1C1917" font-family="ui-monospace, Consolas, monospace">Semen Portland 50kg</text>
+    <text x="30" y="268" font-size="12" fill="#1C1917" font-family="ui-monospace, Consolas, monospace">2,5 sak x Rp 65.000</text>
+    <text x="330" y="268" font-size="12" fill="#1C1917" text-anchor="end" font-family="ui-monospace, Consolas, monospace">Rp 162.500</text>
+
+    <text x="30" y="292" font-size="12" font-weight="800" fill="#1C1917" font-family="ui-monospace, Consolas, monospace">Paku Payung 7cm</text>
+    <text x="30" y="308" font-size="12" fill="#1C1917" font-family="ui-monospace, Consolas, monospace">0,5 kg x Rp 40.000</text>
+    <text x="330" y="308" font-size="12" fill="#1C1917" text-anchor="end" font-family="ui-monospace, Consolas, monospace">Rp 20.000</text>
+    <line x1="30" y1="320" x2="330" y2="320" stroke="#1C1917" stroke-dasharray="4,4"/>
+
+    <!-- Delivery Line Item on Receipt -->
+    <text x="30" y="338" font-size="12" fill="#1C1917" font-family="ui-monospace, Consolas, monospace">Pengiriman:</text>
+    <text x="330" y="338" font-size="12" font-weight="800" fill="#B45309" text-anchor="end" font-family="ui-monospace, Consolas, monospace">Kirim Armada Toko</text>
+    <text x="30" y="356" font-size="11" fill="#57534E" font-family="ui-monospace, Consolas, monospace">Tujuan: Jl. Raya Cempaka No. 42</text>
+    <text x="30" y="374" font-size="12" fill="#1C1917" font-family="ui-monospace, Consolas, monospace">Ongkir (Radius 5 km)</text>
+    <text x="330" y="374" font-size="12" font-weight="800" fill="#1C1917" text-anchor="end" font-family="ui-monospace, Consolas, monospace">Rp 35.000</text>
+    <line x1="30" y1="386" x2="330" y2="386" stroke="#1C1917" stroke-dasharray="4,4"/>
+
+    <text x="30" y="408" font-size="13" font-weight="800" fill="#1C1917" font-family="ui-monospace, Consolas, monospace">TOTAL</text>
+    <text x="330" y="408" font-size="13" font-weight="800" fill="#1C1917" text-anchor="end" font-family="ui-monospace, Consolas, monospace">Rp 217.500</text>
+    <text x="30" y="428" font-size="12" fill="#1C1917" font-family="ui-monospace, Consolas, monospace">Tunai</text>
+    <text x="330" y="428" font-size="12" fill="#1C1917" text-anchor="end" font-family="ui-monospace, Consolas, monospace">Rp 250.000</text>
+    <text x="30" y="448" font-size="13" font-weight="800" fill="#065F46" font-family="ui-monospace, Consolas, monospace">Kembali</text>
+    <text x="330" y="448" font-size="13" font-weight="800" fill="#065F46" text-anchor="end" font-family="ui-monospace, Consolas, monospace">Rp 32.500</text>
+    <line x1="30" y1="462" x2="330" y2="462" stroke="#1C1917" stroke-dasharray="4,4"/>
+    <text x="180" y="490" font-size="12" fill="#57534E" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">Terima kasih sudah berbelanja.</text>
+
+    <!-- Print / Share / New Sale -->
+    <rect x="0" y="656" width="360" height="124" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <rect x="14" y="666" width="160" height="46" rx="6" fill="#B45309"/>
+    <text x="94" y="694" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">Cetak</text>
+    <rect x="186" y="666" width="160" height="46" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="266" y="694" font-size="14" font-weight="700" fill="#1C1917" text-anchor="middle">Bagikan</text>
+    <rect x="14" y="722" width="332" height="46" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="180" y="750" font-size="14" font-weight="700" fill="#1C1917" text-anchor="middle">+ Transaksi Baru</text>
+  </g>
+
+  <!-- ================= FRAME 6: PENGATURAN TARIF TOKO ================= -->
+  <g id="6_Pengaturan_Tarif_Kirim" transform="translate(3552,48)">
+    <text x="0" y="-14" font-size="15" font-weight="800" fill="#1C1917">6. Atur Tarif Toko (Store Config)</text>
+    <rect width="360" height="780" rx="12" fill="#FAF8F5" stroke="#1C1917" stroke-width="2"/>
+    <path d="M0 12 Q0 0 12 0 H348 Q360 0 360 12 V28 H0 Z" fill="#9A3412"/>
+    <text x="14" y="19" font-size="11" font-weight="700" fill="#FFFFFF">13:05</text>
+    <text x="346" y="19" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="end">Offline | [CONTOH DATA]</text>
+    <rect x="0" y="28" width="360" height="52" fill="#B45309"/>
+    <rect x="14" y="37" width="84" height="34" rx="6" fill="#FFFBEB"/>
+    <text x="56" y="59" font-size="13" font-weight="800" fill="#78350F" text-anchor="middle">&lt; Beranda</text>
+    <text x="346" y="60" font-size="16" font-weight="800" fill="#FFFFFF" text-anchor="end">Tarif Pengiriman</text>
+
+    <!-- Header Description Card -->
+    <rect x="14" y="94" width="332" height="60" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+    <text x="24" y="118" font-size="12" font-weight="800" fill="#78350F">Konfigurasi Tarif Armada Toko</text>
+    <text x="24" y="138" font-size="11" fill="#57534E">Ubah tarif per km standar. Disimpan di SQLite lokal.</text>
+
+    <!-- Form Section 1: Tier Bertingkat -->
+    <text x="14" y="176" font-size="12" font-weight="800" fill="#B45309">1. Tarif Radius Bertingkat (Tier)</text>
+    <rect x="14" y="186" width="332" height="190" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    
+    <text x="26" y="214" font-size="12" font-weight="700" fill="#1C1917">Radius 0 - 3 km (Zona Dekat)</text>
+    <rect x="236" y="196" width="98" height="32" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="324" y="217" font-size="12" font-weight="800" fill="#1C1917" text-anchor="end">20.000</text>
+
+    <text x="26" y="258" font-size="12" font-weight="700" fill="#1C1917">Radius 3,1 - 5 km (Kecamatan)</text>
+    <rect x="236" y="240" width="98" height="32" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="324" y="261" font-size="12" font-weight="800" fill="#1C1917" text-anchor="end">35.000</text>
+
+    <text x="26" y="302" font-size="12" font-weight="700" fill="#1C1917">Radius 5,1 - 10 km (Luar Kec.)</text>
+    <rect x="236" y="284" width="98" height="32" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="324" y="305" font-size="12" font-weight="800" fill="#1C1917" text-anchor="end">55.000</text>
+
+    <line x1="26" y1="328" x2="334" y2="328" stroke="#E7E5E4" stroke-dasharray="4,4"/>
+    <text x="26" y="352" font-size="12" font-weight="700" fill="#1C1917">Tarif per km (&gt; 10 km)</text>
+    <rect x="236" y="334" width="98" height="32" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="324" y="355" font-size="12" font-weight="800" fill="#1C1917" text-anchor="end">5.000</text>
+
+    <!-- Form Section 2: Bebas Ongkir -->
+    <text x="14" y="400" font-size="12" font-weight="800" fill="#B45309">2. Syarat Bebas Ongkir (Opsional)</text>
+    <rect x="14" y="410" width="332" height="90" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="26" y="434" font-size="12" font-weight="700" fill="#1C1917">Minimal Belanja Bebas Ongkir (Rp)</text>
+    <rect x="26" y="444" width="308" height="34" rx="4" fill="#FFFFFF" stroke="#78716C"/>
+    <text x="36" y="466" font-size="13" font-weight="800" fill="#1C1917">1.500.000</text>
+    <text x="26" y="492" font-size="10" fill="#57534E">Isi 0 jika tidak ada promo bebas ongkir.</text>
+
+    <!-- Bottom Actions -->
+    <rect x="0" y="712" width="360" height="68" fill="#FFFFFF" stroke="#E7E5E4"/>
+    <rect x="14" y="722" width="160" height="46" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="2"/>
+    <text x="94" y="750" font-size="14" font-weight="700" fill="#1C1917" text-anchor="middle">Batal</text>
+    <rect x="186" y="722" width="160" height="46" rx="6" fill="#B45309"/>
+    <text x="266" y="750" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">Simpan Tarif</text>
+  </g>
+</svg>

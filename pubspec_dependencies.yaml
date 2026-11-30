@@ -1,0 +1,26 @@
+# Jalankan dulu: flutter create pos_toko --org com.tokoku
+# Lalu tambahkan (versi terbaru otomatis):
+#
+# flutter pub add flutter_riverpod drift drift_flutter sqlite3_flutter_libs path_provider path intl
+# flutter pub add print_bluetooth_thermal esc_pos_utils_plus pdf printing share_plus
+# flutter pub add --dev drift_dev build_runner
+#
+# Lalu generate kode Drift:
+# dart run build_runner build --delete-conflicting-outputs
+#
+# Android: tambahkan izin BLUETOOTH_CONNECT & BLUETOOTH_SCAN di AndroidManifest.xml (untuk fase printer)
+dependencies:
+  flutter_riverpod: any        # state management
+  drift: any                   # DB lokal type-safe (SQLite)
+  sqlite3_flutter_libs: any
+  path_provider: any
+  path: any
+  intl: any                    # format Rupiah
+  print_bluetooth_thermal: any # koneksi printer Bluetooth
+  esc_pos_utils_plus: any      # generator perintah ESC/POS 58/80mm
+  pdf: any                     # struk PDF
+  printing: any
+  share_plus: any
+dev_dependencies:
+  drift_dev: any
+  build_runner: any

@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POS Toko Bangunan - Mobile UI (Amber / Orange)</title>
+  <style>
+    :root {
+      --bg-page: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #e7e5e4;
+      --ink-primary: #1c1917;
+      --ink-secondary: #57534e;
+      --border-strong: #1c1917;
+      --border-mid: #78716c;
+
+      /* Core 1: Orange / Amber (WCAG AA verified >= 4.84:1) */
+      --brand-primary: #b45309;
+      --brand-hover: #9a3412;
+      --brand-ink: #ffffff;
+      --brand-cream: #fffbeb;
+      --brand-tint: #fef3c7;
+      --brand-tint-ink: #78350f;
+      --warn-bg: #ffedd5;
+      --warn-ink: #9a3412;
+
+      /* Core 2: Emerald for Completed / Change / Receipt (WCAG AA 7.29:1) */
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+
+      /* Semantic Error (WCAG AA 5.91:1) */
+      --err-bg: #fef2f2;
+      --err-ink: #b91c1c;
+
+      --radius-box: 8px;
+      --radius-sm: 6px;
+      --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-receipt: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink-primary);
+      background: var(--bg-page);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+
+    /* Base interactive cursor rule (R-39) */
+    a[href], button, summary, select, label[for],
+    label:has(> input[type="checkbox"], > input[type="radio"]),
+    [role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="option"], [role="switch"],
+    input[type="checkbox"], input[type="radio"], input[type="file"],
+    input[type="submit"], input[type="button"], input[type="reset"] {
+      cursor: pointer;
+    }
+
+    :disabled, [aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    /* High-contrast focus indicator (R-32) */
+    :focus-visible {
+      outline: 3px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
+    .phone-topbar :focus-visible,
+    .btn-primary:focus-visible,
+    .nav-btn[aria-current="page"]:focus-visible {
+      outline: 3px solid var(--ink-primary);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px var(--bg-surface);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 8px;
+      background: var(--brand-primary);
+      color: var(--brand-ink);
+      padding: 10px 16px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--ink-primary);
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      top: 8px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ic {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .ic-lg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .icon-badge-amber {
+      background: var(--brand-tint);
+      color: var(--brand-tint-ink);
+      border: 1px solid var(--brand-primary);
+    }
+
+    .icon-badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid var(--warn-ink);
+    }
+
+    .icon-badge-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid var(--ok-ink);
+    }
+
+    .icon-badge-solid {
+      background: var(--brand-hover);
+      color: var(--brand-ink);
+      border: 1px solid var(--brand-tint);
+    }
+
+    /* Top Workspace Header */
+    .doc-header {
+      background: var(--bg-surface);
+      border-bottom: 3px solid var(--brand-primary);
+      padding: 14px clamp(12px, 3vw, 32px);
+    }
+
+    .doc-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .doc-title {
+      margin: 0 0 2px 0;
+      font-size: clamp(1.1rem, 2.1vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .doc-sub {
+      margin: 0;
+      font-size: clamp(0.85rem, 1.4vw, 0.92rem);
+      color: var(--ink-secondary);
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-mid);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--brand-cream);
+      border-color: var(--brand-primary);
+      color: var(--brand-tint-ink);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled, button[aria-disabled="true"] {
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      border: 2px dashed var(--border-mid);
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: var(--brand-ink);
+      border: 2px solid var(--brand-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      color: var(--brand-ink);
+    }
+
+    .btn-topbar {
+      background: var(--brand-cream);
+      color: var(--brand-tint-ink);
+      border: 2px solid var(--brand-tint);
+      padding: 6px 10px;
+      font-size: 0.86rem;
+    }
+
+    .btn-topbar:hover:not(:disabled) {
+      background: var(--bg-surface);
+      border-color: var(--bg-surface);
+      color: var(--brand-hover);
+    }
+
+    .btn-danger-text {
+      color: var(--err-ink);
+      border-color: var(--err-ink);
+      background: var(--err-bg);
+    }
+
+    .btn-danger-text:hover:not(:disabled) {
+      background: var(--err-ink);
+      color: var(--bg-surface);
+      border-color: var(--err-ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: var(--brand-ink);
+    }
+
+    /* Main Container */
+    .doc-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(12px, 2.5vw, 24px);
+    }
+
+    /* Simulator Layout */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 760px) {
+      .sim-layout {
+        grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .sim-layout {
+        grid-template-columns: 400px minmax(0, 1fr);
+        gap: 32px;
+      }
+    }
+
+    /* Portrait Mobile Frame */
+    .phone-shell {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      background: var(--bg-page);
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 740px;
+      position: relative;
+    }
+
+    .phone-statusbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 12px;
+      background: var(--brand-hover);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brand-ink);
+      border-radius: 10px 10px 0 0;
+    }
+
+    .phone-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--brand-primary);
+      color: var(--brand-ink);
+    }
+
+    .phone-topbar h2, .phone-topbar .screen-heading {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--brand-ink);
+    }
+
+    .wire-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border: 1.5px solid var(--brand-tint);
+      border-radius: var(--radius-sm);
+      background: var(--brand-cream);
+      color: var(--brand-tint-ink);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .wire-tag-warn {
+      border: 1.5px solid var(--warn-ink);
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      font-weight: 800;
+    }
+
+    .wire-tag-ok {
+      border: 1.5px solid var(--ok-ink);
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      font-weight: 800;
+    }
+
+    .phone-searchbar {
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--bg-subtle);
+      background: var(--bg-surface);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+      border: 2px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+    }
+
+    input[aria-invalid="true"] {
+      border: 2px solid var(--err-ink);
+      background: var(--err-bg);
+      color: var(--err-ink);
+      font-weight: 700;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .phone-body {
+      flex: 1;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-page);
+    }
+
+    /* Home (Beranda) Quick Stats & Colored Icon Menu */
+    .home-store-box {
+      border: 2px solid var(--brand-primary);
+      border-radius: var(--radius-box);
+      background: var(--brand-cream);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .home-store-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quick-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 8px;
+    }
+
+    .stat-tile {
+      min-height: 86px;
+      padding: 10px 6px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-mid);
+      border-radius: var(--radius-box);
+    }
+
+    .stat-tile-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-ink);
+      color: var(--warn-ink);
+    }
+
+    .stat-tile-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-ink);
+      color: var(--ok-ink);
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .home-menu-dock {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .home-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .menu-tile {
+      min-height: 86px;
+      padding: 12px 10px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      text-align: left;
+      gap: 8px;
+      border-radius: var(--radius-box);
+    }
+
+    /* Product & Cart Cards */
+    .wire-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wire-card {
+      position: relative;
+      border: 2px solid var(--border-mid);
+      border-radius: var(--radius-box);
+      padding: 10px;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wire-card-low {
+      border-color: var(--warn-ink);
+      background: var(--warn-bg);
+    }
+
+    .wire-card-error {
+      border: 2px solid var(--err-ink);
+      background: var(--err-bg);
+    }
+
+    .row-split {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-weight: 800;
+      font-size: 0.94rem;
+      margin: 0;
+    }
+
+    .item-meta {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      margin: 2px 0 0 0;
+    }
+
+    .stock-box {
+      border: 1.5px solid var(--brand-primary);
+      border-radius: var(--radius-sm);
+      background: var(--brand-cream);
+      color: var(--brand-tint-ink);
+      padding: 4px 8px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .wire-card-low .stock-box {
+      border-color: var(--warn-ink);
+      background: var(--bg-surface);
+      color: var(--warn-ink);
+    }
+
+    /* Kebab Menu Dropdown (Edit & Delete only) */
+    .kebab-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kebab-btn {
+      padding: 6px;
+      min-width: 44px;
+      min-height: 44px;
+      border-color: var(--border-mid);
+    }
+
+    .kebab-popover {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      min-width: 148px;
+      background: var(--bg-surface);
+      border: 2px solid var(--brand-primary);
+      border-radius: var(--radius-sm);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 15;
+      box-shadow: 0 6px 14px rgba(28, 25, 23, 0.16);
+    }
+
+    .kebab-popover button {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+
+    /* Empty & Loading States */
+    .state-box {
+      border: 2px dashed var(--brand-primary);
+      border-radius: var(--radius-box);
+      padding: 22px 16px;
+      text-align: center;
+      background: var(--brand-cream);
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Quick Add Chips in POS */
+    .quick-results {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .quick-results button {
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      justify-content: flex-start;
+      background: var(--brand-cream);
+      border-color: var(--brand-primary);
+      color: var(--brand-tint-ink);
+    }
+
+    /* Cart Stepper Controls */
+    .qty-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stepper-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .qty-input {
+      width: 74px !important;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .alert-banner {
+      border: 2px solid var(--err-ink);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--err-ink);
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .status-banner {
+      border: 2px solid var(--ok-ink);
+      border-radius: var(--radius-sm);
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Pinned Bottom Action Strip */
+    .thumb-dock {
+      margin-top: auto;
+      border-top: 2px solid var(--bg-subtle);
+      background: var(--bg-surface);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .total-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .total-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .total-amount {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--ink-primary);
+    }
+
+    .full-cta {
+      width: 100%;
+      min-height: 48px;
+      font-size: 0.98rem;
+    }
+
+    /* Clean 3-Item Bottom Navigation: Kasir | Beranda | Stok */
+    .bottom-nav {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px 10px;
+      border-top: 2px solid var(--bg-subtle);
+      background: var(--bg-surface);
+      border-radius: 0 0 10px 10px;
+    }
+
+    .thumb-dock + .bottom-nav {
+      margin-top: 0;
+    }
+
+    .nav-btn {
+      padding: 6px 4px;
+      font-size: 0.8rem;
+      min-height: 52px;
+      flex-direction: column;
+      gap: 3px;
+      border-color: var(--bg-subtle);
+    }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: var(--brand-ink);
+    }
+
+    /* Cash Entry Keypad & Quick Cash */
+    .cash-summary {
+      border: 2px solid var(--brand-primary);
+      border-radius: var(--radius-box);
+      background: var(--brand-cream);
+      color: var(--brand-tint-ink);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cash-change-row {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ok-ink);
+    }
+
+    .cash-change-err {
+      background: var(--err-bg);
+      color: var(--err-ink);
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--err-ink);
+    }
+
+    .cash-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* Thermal Receipt Frame */
+    .receipt-paper {
+      font-family: var(--font-receipt);
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      padding: 14px 12px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .receipt-center {
+      text-align: center;
+    }
+
+    .receipt-logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      margin: 0 auto 4px auto;
+      border: 1.5px dashed var(--brand-primary);
+      background: var(--brand-cream);
+      color: var(--brand-tint-ink);
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 800;
+      border-radius: var(--radius-sm);
+    }
+
+    .receipt-rule {
+      border: 0;
+      border-top: 1px dashed var(--border-strong);
+      margin: 2px 0;
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+    }
+
+    /* Delete Confirmation Overlay */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      z-index: 20;
+      border-radius: 10px;
+    }
+
+    .bottom-sheet {
+      background: var(--bg-surface);
+      border-top: 3px solid var(--err-ink);
+      border-radius: 10px 10px 0 0;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 350px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .unit-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unit-chips button {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    /* Inspector / Spec Side Panel */
+    .spec-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .spec-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-mid);
+      border-radius: var(--radius-box);
+      padding: 16px;
+    }
+
+    .spec-card h2, .spec-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.02rem;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 8px;
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: var(--brand-ink);
+    }
+
+    .tap-meter {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 2px solid var(--brand-primary);
+      border-radius: var(--radius-sm);
+      background: var(--brand-cream);
+      color: var(--brand-tint-ink);
+    }
+
+    .tap-count-badge {
+      font-size: 1.1rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border: 2px solid var(--brand-primary);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+    }
+
+    .spec-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+
+    /* Delivery / In-store Segmented Control & Radius Calculation */
+    .delivery-segment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-mid);
+    }
+
+    .segment-btn {
+      padding: 8px 10px;
+      min-height: 44px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .segment-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .delivery-card {
+      background: var(--brand-cream);
+      border: 2px solid var(--brand-primary);
+      border-radius: var(--radius-box);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .delivery-calc-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--brand-primary);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+
+    .radius-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .radius-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .radius-chip {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      min-height: 40px;
+    }
+
+    .radius-chip[aria-pressed="true"] {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: var(--brand-ink);
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      padding: 1px 0;
+    }
+
+    /* All-Screens Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 680px) {
+      .overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .overview-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .overview-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .overview-caption {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin: 0;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-primary);
+      color: var(--brand-ink);
+    }
+
+    .doc-footer {
+      max-width: 1280px;
+      margin: 24px auto 0 auto;
+      padding: 14px clamp(12px, 2.5vw, 28px) 28px;
+      border-top: 2px solid var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.85rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <div>
+        <h1 class="doc-title">POS Toko Bangunan (Offline Mobile, Tema Amber/Oranye)</h1>
+        <p class="doc-sub">
+          Hitung ongkos kirim otomatis berbasis radius (Bawa Sendiri vs Kirim Armada), tarif toko bertingkat, menu kebab (Ubah &amp; Hapus), tanpa input Stok Min (otomatis di SQLite lokal &lt;= 5), bilah bawah 3 menu.
+        </p>
+      </div>
+      <div class="mode-tabs" role="tablist" aria-label="Mode tampilan">
+        <button type="button" role="tab" id="tab-sim" class="tab-btn" aria-selected="true" aria-controls="panel-sim">
+          Simulasi Interaktif
+        </button>
+        <button type="button" role="tab" id="tab-board" class="tab-btn" aria-selected="false" aria-controls="panel-board" tabindex="-1">
+          Semua Layar (8 Frame)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="doc-main" tabindex="-1">
+    <div id="polite-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- PANEL 1: INTERACTIVE SIMULATOR -->
+    <section id="panel-sim" role="tabpanel" aria-labelledby="tab-sim">
+      <div class="sim-layout">
+        <div id="sim-mount" aria-label="Layar ponsel portrait kasir"></div>
+
+        <aside class="spec-panel" aria-label="Kontrol skenario dan aturan desain">
+          <div class="spec-card">
+            <h2>Pilih Layar / Status</h2>
+            <div class="preset-grid" id="preset-buttons">
+              <button type="button" class="preset-btn" data-preset="home" aria-pressed="true">0. Beranda</button>
+              <button type="button" class="preset-btn" data-preset="inv-filled" aria-pressed="false">1A. Stok (Kebab)</button>
+              <button type="button" class="preset-btn" data-preset="inv-empty" aria-pressed="false">1B. Stok Kosong</button>
+              <button type="button" class="preset-btn" data-preset="inv-loading" aria-pressed="false">1C. Memuat Stok</button>
+              <button type="button" class="preset-btn" data-preset="form-add" aria-pressed="false">2. Form Barang</button>
+              <button type="button" class="preset-btn" data-preset="pos-pickup" aria-pressed="false">3A. Kasir (Bawa Sendiri)</button>
+              <button type="button" class="preset-btn" data-preset="pos-delivery" aria-pressed="false">3B. Kasir (Kirim + Radius)</button>
+              <button type="button" class="preset-btn" data-preset="pos-error" aria-pressed="false">3C. Error Stok</button>
+              <button type="button" class="preset-btn" data-preset="cash-entry" aria-pressed="false">4. Tunai (Kirim)</button>
+              <button type="button" class="preset-btn" data-preset="receipt" aria-pressed="false">5. Struk (Ada Ongkir)</button>
+              <button type="button" class="preset-btn" data-preset="settings-delivery" aria-pressed="false">6. Atur Tarif Toko</button>
+            </div>
+          </div>
+
+          <div class="spec-card">
+            <h2>Aturan &lt;= 3 Ketukan (Keranjang ke Struk)</h2>
+            <div class="tap-meter">
+              <div>
+                <strong>Ketukan dari Keranjang:</strong>
+                <div class="field-hint" id="tap-trail-text" style="color:var(--brand-tint-ink);">Siap diuji dari layar Kasir (0 ketukan).</div>
+              </div>
+              <div class="tap-count-badge" id="tap-count-display">0 / 3</div>
+            </div>
+            <ul class="spec-list" style="margin-top: 10px;">
+              <li><strong>Uang Pas (2 ketukan):</strong> Bayar -&gt; Konfirmasi.</li>
+              <li><strong>Pecahan cepat (3 ketukan):</strong> Bayar -&gt; Rp 200.000 -&gt; Konfirmasi.</li>
+            </ul>
+          </div>
+
+          <div class="spec-card">
+            <h2>Ringkasan Pembaruan</h2>
+            <ul class="spec-list">
+              <li><strong>Dua Cara Mengubah Tarif Per KM:</strong>
+                <ol style="margin:4px 0 0 16px; padding:0;">
+                  <li><strong>Master Tarif Toko (Layar 6):</strong> Pemilik toko bebas mengubah tier radius (0-3 km, 3-5 km, 5-10 km) dan tarif per km tambahan permanen di SQLite lokal tanpa ubah kode.</li>
+                  <li><strong>Override Cepat di Kasir:</strong> Kasir bisa mengetuk <em>Ubah</em> di kartu pengiriman untuk nego/diskon ongkir khusus saat transaksi.</li>
+                </ol>
+              </li>
+              <li><strong>Opsi Pengiriman &amp; Ongkir Radius Otomatis:</strong> Di Kasir tersedia pilihan <strong>Bawa Sendiri</strong> vs <strong>Kirim Armada</strong> dengan hitungan instan 0ms offline.</li>
+              <li><strong>Integrasi Penuh Kasir, Tunai, &amp; Struk:</strong> Subtotal barang dan ongkir dijumlahkan otomatis ke total tagihan dan struk.</li>
+              <li><strong>Kebab Menu (`⋮`) di Kartu Stok:</strong> Hanya berisi <strong>Ubah</strong> dan <strong>Hapus</strong>. Bagian Restock &amp; FAB dihapus.</li>
+              <li><strong>Tanpa Input Stok Min (Otomatis Offline SQLite):</strong> Database lokal otomatis menandai barang <code>stok &lt;= 5</code> sebagai <em>Menipis</em>.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANEL 2: ALL-SCREENS STATIC BOARD -->
+    <section id="panel-board" role="tabpanel" aria-labelledby="tab-board" hidden>
+      <div class="overview-grid" id="board-mount"></div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    POS Toko Bangunan Offline. Seluruh kontras warna &gt;= 4,80:1 (WCAG AA). Data katalog ditandai [CONTOH DATA].
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Default low-stock threshold handled automatically by offline SQLite/Drift query */
+      const DB_LOW_STOCK_THRESHOLD = 5;
+
+const ICONS = {
+        cashier: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M7 8h10M7 12h3M14 12h3M7 16h3M14 16h3"/></svg>',
+        home: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>',
+        stock: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>',
+        plusBox: '<svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M12 8v8M8 12h8"/></svg>',
+        alert: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5M12 17h.01"/></svg>',
+        receipt: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+        print: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8"/><rect x="6" y="14" width="12" height="7"/></svg>',
+        share: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M4 15v5h16v-5"/></svg>',
+        kebab: '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="10" y="3.5" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="10" y="16.5" width="4" height="4"/></svg>',
+        edit: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16v4z"/></svg>',
+        trash: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14"/></svg>',
+        truck: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="1" y="3" width="14" height="13"/><polygon points="15 8 20 8 23 11 23 16 15 16 15 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+        pickup: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+        mapPin: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+        settings: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+      };
+
+      const INITIAL_PRODUCTS = [
+        { id: 1, name: 'Semen Portland 50kg', unit: 'sak', sellingPrice: 65000, purchasePrice: 58000, stockQty: 4.5 },
+        { id: 2, name: 'Pasir Pasang', unit: 'm3', sellingPrice: 280000, purchasePrice: 230000, stockQty: 2.0 },
+        { id: 3, name: 'Paku Payung 7cm', unit: 'kg', sellingPrice: 40000, purchasePrice: 31000, stockQty: 18.5 },
+        { id: 4, name: 'Pipa PVC AW 3/4"', unit: 'btg', sellingPrice: 35000, purchasePrice: 27500, stockQty: 32 }
+      ];
+
+      const state = {
+        activePreset: 'home',
+        screen: 'home',
+        formReturnScreen: 'inventory',
+        editingProductId: null,
+        invLoading: false,
+        invSearch: '',
+        invLowOnly: false,
+        posSearch: '',
+        openMenuId: null,
+        sheet: null,
+        products: clone(INITIAL_PRODUCTS),
+        backupProducts: clone(INITIAL_PRODUCTS),
+        nextProductId: 5,
+        cart: [
+          { productId: 1, qty: 2.5, rawQty: '2,5' },
+          { productId: 3, qty: 0.5, rawQty: '0,5' }
+        ],
+        /* Delivery / Shipping State */
+        deliveryMode: 'pickup', // 'pickup' | 'delivery'
+        deliveryAddress: 'Jl. Raya Cempaka No. 42 (Proyek Ruko)',
+        deliveryKm: 5,
+        /* Configurable Store Delivery Rates (SQLite StoreConfig) */
+        deliveryConfig: {
+          tier1MaxKm: 3,
+          tier1Fee: 20000,
+          tier2MaxKm: 5,
+          tier2Fee: 35000,
+          tier3MaxKm: 10,
+          tier3Fee: 55000,
+          extraPerKm: 5000,
+          freeShippingMinSpend: 1500000
+        },
+        manualShippingFee: null, // null = auto calculate; number = cashier override
+        isEditingShipping: false,
+        cashInput: '182500',
+        cashTouched: false,
+        tapsFromCart: 0,
+        tapSteps: [],
+        receiptCounter: 1,
+        lastReceipt: {
+          receiptNo: 'TRX-20261124-0001',
+          dateTime: '24/11/2026 13:05 WIB',
+          deliveryMode: 'pickup',
+          deliveryAddress: '',
+          deliveryKm: 0,
+          shippingFee: 0,
+          items: [
+            { name: 'Semen Portland 50kg', qty: 2.5, unit: 'sak', unitPrice: 65000, subtotal: 162500 },
+            { name: 'Paku Payung 7cm', qty: 0.5, unit: 'kg', unitPrice: 40000, subtotal: 20000 }
+          ],
+          total: 182500,
+          paid: 200000,
+          change: 17500,
+          actionNote: ''
+        },
+        formError: ''
+      };
+
+      let releaseSheetTrap = null;
+      let lastTriggerSelector = null;
+
+      function clone(v) {
+        return JSON.parse(JSON.stringify(v));
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function isLowStock(product) {
+        return product.stockQty <= DB_LOW_STOCK_THRESHOLD;
+      }
+
+      function formatRp(n) {
+        const rounded = Math.round(Number(n) || 0);
+        const sign = rounded < 0 ? '-' : '';
+        const digits = Math.abs(rounded).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return sign + 'Rp ' + digits;
+      }
+
+      function formatQty(n) {
+        const num = Math.round((Number(n) || 0) * 1000) / 1000;
+        return num.toString().replace('.', ',');
+      }
+
+      function parseQty(s) {
+        if (typeof s !== 'string') return Number(s) || 0;
+        const cleaned = s.trim().replace(',', '.');
+        const parsed = parseFloat(cleaned);
+        return Number.isFinite(parsed) ? Math.round(parsed * 1000) / 1000 : 0;
+      }
+
+      function parseRp(s) {
+        const digits = String(s || '').replace(/[^0-9]/g, '');
+        return digits ? parseInt(digits, 10) : 0;
+      }
+
+      function calculateShipping(km, config, cartTotal) {
+        const distance = Math.max(0, Number(km) || 0);
+        if (distance <= 0) return { fee: 0, desc: 'Jarak 0 km (Bawa Sendiri)' };
+        if (config.freeShippingMinSpend > 0 && cartTotal >= config.freeShippingMinSpend) {
+          return { fee: 0, desc: 'Bebas Ongkir (Belanja >= ' + formatRp(config.freeShippingMinSpend) + ')' };
+        }
+        if (distance <= config.tier1MaxKm) {
+          return { fee: config.tier1Fee, desc: 'Radius 0 - ' + config.tier1MaxKm + ' km (Zona Dekat)' };
+        }
+        if (distance <= config.tier2MaxKm) {
+          return { fee: config.tier2Fee, desc: 'Radius 3,1 - ' + config.tier2MaxKm + ' km (Kecamatan)' };
+        }
+        if (distance <= config.tier3MaxKm) {
+          return { fee: config.tier3Fee, desc: 'Radius 5,1 - ' + config.tier3MaxKm + ' km (Luar Kecamatan)' };
+        }
+        const extraKm = Math.ceil(distance - config.tier3MaxKm);
+        const fee = config.tier3Fee + (extraKm * config.extraPerKm);
+        return {
+          fee: fee,
+          desc: 'Radius ' + distance + ' km (+' + extraKm + ' km x ' + formatRp(config.extraPerKm) + ')'
+        };
+      }
+
+      function announce(msg) {
+        const box = document.getElementById('polite-announcer');
+        if (!box) return;
+        box.textContent = '';
+        window.requestAnimationFrame(function () {
+          box.textContent = msg;
+        });
+      }
+
+      function getProduct(id) {
+        return state.products.find(function (p) { return p.id === id; }) || null;
+      }
+
+      function computeCartDetails(products, cart) {
+        let total = 0;
+        let hasStockError = false;
+        let hasZeroError = false;
+        const rows = cart.map(function (line) {
+          const p = products.find(function (item) { return item.id === line.productId; });
+          if (!p) return null;
+          const subtotal = Math.round(line.qty * p.sellingPrice);
+          const overStock = line.qty > p.stockQty;
+          const invalidZero = line.qty <= 0;
+          if (overStock) hasStockError = true;
+          if (invalidZero) hasZeroError = true;
+          total += subtotal;
+          return {
+            product: p,
+            qty: line.qty,
+            rawQty: line.rawQty,
+            subtotal: subtotal,
+            overStock: overStock,
+            invalidZero: invalidZero
+          };
+        }).filter(Boolean);
+
+        return {
+          rows: rows,
+          total: total,
+          hasError: hasStockError || hasZeroError,
+          hasStockError: hasStockError
+        };
+      }
+
+      function buildQuickCashOptions(total) {
+        const candidates = [total];
+        const steps = [5000, 10000, 20000, 50000, 100000];
+        steps.forEach(function (step) {
+          const roundedUp = Math.ceil(total / step) * step;
+          if (roundedUp > total && candidates.indexOf(roundedUp) === -1) {
+            candidates.push(roundedUp);
+          }
+        });
+        const extra = Math.ceil((total + 50000) / 50000) * 50000;
+        if (candidates.indexOf(extra) === -1) candidates.push(extra);
+        return candidates.slice(0, 4);
+      }
+
+      function renderBottomNav(activeScreen) {
+        return (
+          '<nav class="bottom-nav" aria-label="Navigasi cepat bawah">' +
+            '<button type="button" class="nav-btn" data-action="nav-pos" ' + (activeScreen === 'pos' ? 'aria-current="page"' : '') + '>' +
+              ICONS.cashier +
+              '<span>Kasir</span>' +
+            '</button>' +
+            '<button type="button" class="nav-btn" data-action="nav-home" ' + (activeScreen === 'home' ? 'aria-current="page"' : '') + '>' +
+              ICONS.home +
+              '<span>Beranda</span>' +
+            '</button>' +
+            '<button type="button" class="nav-btn" data-action="nav-inventory" ' + (activeScreen === 'inventory' ? 'aria-current="page"' : '') + '>' +
+              ICONS.stock +
+              '<span>Stok</span>' +
+            '</button>' +
+          '</nav>'
+        );
+      }
+
+      function renderPhoneFrame(view, interactive) {
+        const pfx = interactive ? 'sim-' : ('ov-' + view.id + '-');
+        const statusRight = 'Offline | [CONTOH DATA]';
+        let topbarHtml = '';
+        let searchHtml = '';
+        let bodyHtml = '';
+        let dockHtml = '';
+        let navHtml = '';
+        let sheetHtml = '';
+
+        if (view.screen === 'home') {
+          const lowCount = view.products.filter(isLowStock).length;
+          const trxCount = view.receiptCounter || 1;
+
+          topbarHtml =
+            '<div class="phone-topbar">' +
+              '<h2 class="screen-heading">Beranda</h2>' +
+              '<span class="wire-tag">Offline</span>' +
+            '</div>';
+
+          bodyHtml =
+            '<div class="phone-body">' +
+              '<div class="home-store-box">' +
+                '<div class="home-store-id">' +
+                  '<span class="icon-badge icon-badge-amber">' + ICONS.home + '</span>' +
+                  '<div>' +
+                    '<strong>[NAMA TOKO]</strong>' +
+                    '<p class="field-hint">[ALAMAT TOKO]</p>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="wire-tag-ok wire-tag">Lokal</span>' +
+              '</div>' +
+
+              '<div class="field-group">' +
+                '<span class="field-label">Ringkasan Cepat</span>' +
+                '<div class="quick-stats-grid" aria-label="Statistik cepat toko">' +
+                  '<button type="button" class="stat-tile" data-action="nav-inventory">' +
+                    '<span class="icon-badge icon-badge-amber">' + ICONS.stock + '</span>' +
+                    '<span class="stat-num">' + view.products.length + '</span>' +
+                    '<span class="stat-lbl">Barang</span>' +
+                  '</button>' +
+                  '<button type="button" class="stat-tile ' + (lowCount > 0 ? 'stat-tile-warn' : '') + '" data-action="home-filter-low">' +
+                    '<span class="icon-badge icon-badge-warn">' + ICONS.alert + '</span>' +
+                    '<span class="stat-num">' + lowCount + '</span>' +
+                    '<span class="stat-lbl">Menipis</span>' +
+                  '</button>' +
+                  '<button type="button" class="stat-tile stat-tile-ok" data-action="home-last-receipt">' +
+                    '<span class="icon-badge icon-badge-ok">' + ICONS.receipt + '</span>' +
+                    '<span class="stat-num">' + trxCount + '</span>' +
+                    '<span class="stat-lbl">Struk</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="home-menu-dock" aria-label="Menu cepat toko">' +
+                '<span class="field-label">Menu Cepat</span>' +
+                '<div class="home-menu-grid">' +
+                  '<button type="button" class="menu-tile btn-primary" data-action="home-add-product">' +
+                    '<span class="icon-badge icon-badge-solid">' + ICONS.plusBox + '</span>' +
+                    '<span>Tambah Barang</span>' +
+                  '</button>' +
+                  '<button type="button" class="menu-tile" data-action="nav-inventory">' +
+                    '<span class="icon-badge icon-badge-amber">' + ICONS.stock + '</span>' +
+                    '<span>Daftar Stok</span>' +
+                  '</button>' +
+                  '<button type="button" class="menu-tile" data-action="home-open-delivery-settings">' +
+                    '<span class="icon-badge icon-badge-amber">' + ICONS.truck + '</span>' +
+                    '<span>Tarif Kirim</span>' +
+                  '</button>' +
+                  '<button type="button" class="menu-tile" data-action="home-filter-low">' +
+                    '<span class="icon-badge icon-badge-warn">' + ICONS.alert + '</span>' +
+                    '<span>Stok Menipis</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+
+          navHtml = renderBottomNav('home');
+        } else if (view.screen === 'inventory') {
+          topbarHtml =
+            '<div class="phone-topbar">' +
+              '<h2 class="screen-heading">Daftar Stok</h2>' +
+              '<button type="button" class="btn-topbar" data-action="open-add-product">+ Barang</button>' +
+            '</div>';
+
+          searchHtml =
+            '<div class="phone-searchbar">' +
+              '<div class="field-group">' +
+                '<label class="field-label" for="' + pfx + 'inv-search">Cari Barang</label>' +
+                '<div class="search-row">' +
+                  '<input type="search" id="' + pfx + 'inv-search" data-action="inv-search" value="' + esc(view.invSearch || '') + '" placeholder="Ketik semen, pasir, paku..." ' + (interactive ? '' : 'readonly') + '>' +
+                  (view.invSearch ? '<button type="button" data-action="clear-inv-search" aria-label="Hapus pencarian">x</button>' : '') +
+                '</div>' +
+              '</div>' +
+              (view.invLowOnly
+                ? '<div class="alert-banner" role="status" style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">' +
+                    '<span>Memfilter: <strong>Stok Menipis (&lt;= ' + DB_LOW_STOCK_THRESHOLD + ')</strong></span>' +
+                    '<button type="button" data-action="clear-low-filter">Lihat Semua</button>' +
+                  '</div>'
+                : '') +
+            '</div>';
+
+          if (view.invLoading) {
+            bodyHtml =
+              '<div class="phone-body">' +
+                '<div class="state-box" role="status" aria-live="polite">' +
+                  '<span class="icon-badge icon-badge-amber">' + ICONS.stock + '</span>' +
+                  '<strong>Memuat data stok...</strong>' +
+                  '<p class="field-hint">Membaca SQLite lokal perangkat.</p>' +
+                '</div>' +
+              '</div>';
+          } else {
+            const q = (view.invSearch || '').trim().toLowerCase();
+            const filtered = view.products.filter(function (p) {
+              const matchText = !q || p.name.toLowerCase().indexOf(q) !== -1;
+              const matchLow = !view.invLowOnly || isLowStock(p);
+              return matchText && matchLow;
+            });
+
+            if (filtered.length === 0) {
+              bodyHtml =
+                '<div class="phone-body">' +
+                  '<div class="state-box">' +
+                    '<span class="icon-badge icon-badge-amber">' + ICONS.stock + '</span>' +
+                    '<strong>Tidak ada barang</strong>' +
+                    '<p class="field-hint">' +
+                      (view.products.length === 0
+                        ? 'Katalog kosong. Ketuk "+ Barang" di atas untuk menambahkan.'
+                        : 'Tidak ada hasil untuk pencarian ini.') +
+                    '</p>' +
+                    (view.products.length > 0
+                      ? '<button type="button" class="btn-primary" data-action="reset-inv-filters">Tampilkan Semua</button>'
+                      : '<button type="button" class="btn-primary" data-action="open-add-product">+ Tambah Barang Pertama</button>') +
+                  '</div>' +
+                '</div>';
+            } else {
+              const cards = filtered.map(function (p) {
+                const low = isLowStock(p);
+                const isMenuOpen = view.openMenuId === p.id;
+                return (
+                  '<li class="wire-card ' + (low ? 'wire-card-warn' : '') + '">' +
+                    '<div class="row-split">' +
+                      '<div>' +
+                        '<p class="item-name">' + esc(p.name) + '</p>' +
+                        '<p class="item-meta">' + esc(formatRp(p.sellingPrice)) + ' / ' + esc(p.unit) + '</p>' +
+                      '</div>' +
+                      '<div class="kebab-wrap">' +
+                        '<button type="button" class="btn-kebab" data-action="toggle-item-menu" data-id="' + p.id + '" aria-label="Menu aksi ' + esc(p.name) + '" aria-haspopup="menu" aria-expanded="' + (isMenuOpen ? 'true' : 'false') + '">' +
+                          ICONS.kebab +
+                        '</button>' +
+                        (isMenuOpen
+                          ? '<div class="kebab-popover" role="menu" aria-label="Pilihan barang">' +
+                              '<button type="button" role="menuitem" data-action="edit-product" data-id="' + p.id + '">' +
+                                ICONS.edit +
+                                '<span>Ubah</span>' +
+                              '</button>' +
+                              '<button type="button" role="menuitem" class="danger" data-action="delete-product" data-id="' + p.id + '">' +
+                                ICONS.trash +
+                                '<span>Hapus</span>' +
+                              '</button>' +
+                            '</div>'
+                          : '') +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="row-split" style="margin-top:4px;">' +
+                      '<div>' +
+                        (low
+                          ? '<span class="wire-tag-warn wire-tag">' + ICONS.alert + ' Menipis (&lt;= ' + DB_LOW_STOCK_THRESHOLD + ' ' + esc(p.unit) + ')</span>'
+                          : '<span class="field-hint">Stok aman</span>') +
+                      '</div>' +
+                      '<div class="stock-pill ' + (low ? 'stock-pill-warn' : '') + '">' +
+                        'Stok: <strong>' + esc(formatQty(p.stockQty)) + '</strong> ' + esc(p.unit) +
+                      '</div>' +
+                    '</div>' +
+                  '</li>'
+                );
+              }).join('');
+
+              bodyHtml = '<div class="phone-body"><ul class="wire-list">' + cards + '</ul></div>';
+            }
+          }
+
+          navHtml = renderBottomNav('inventory');
+        } else if (view.screen === 'delivery-settings') {
+          const cfg = view.deliveryConfig || state.deliveryConfig;
+          topbarHtml =
+            '<div class="phone-topbar">' +
+              '<button type="button" class="btn-topbar" data-action="nav-home">&lt; Beranda</button>' +
+              '<h2 class="screen-heading">Tarif Pengiriman</h2>' +
+            '</div>';
+
+          bodyHtml =
+            '<div class="phone-body">' +
+              '<div class="home-store-box" style="margin-bottom:12px;">' +
+                '<div>' +
+                  '<strong>Konfigurasi Tarif Armada</strong>' +
+                  '<p class="field-hint">Atur patokan harga per radius km. Disimpan otomatis di SQLite lokal toko.</p>' +
+                '</div>' +
+              '</div>' +
+
+              '<form id="' + pfx + 'delivery-config-form" data-action="submit-delivery-config" class="full-page-form">' +
+                '<span class="field-label" style="font-weight:800; color:var(--brand-primary);">1. Tarif Radius Bertingkat</span>' +
+                '<div class="wire-card" style="display:flex; flex-direction:column; gap:8px;">' +
+                  '<div class="row-split" style="align-items:center;">' +
+                    '<label for="' + pfx + 'cfg-t1-fee" style="font-size:0.85rem; font-weight:700;">Radius 0 - 3 km (Zona Dekat):</label>' +
+                    '<input type="number" id="' + pfx + 'cfg-t1-fee" name="t1Fee" value="' + cfg.tier1Fee + '" style="width:110px; text-align:right; font-weight:700;" ' + (interactive ? '' : 'readonly') + '>' +
+                  '</div>' +
+                  '<div class="row-split" style="align-items:center;">' +
+                    '<label for="' + pfx + 'cfg-t2-fee" style="font-size:0.85rem; font-weight:700;">Radius 3,1 - 5 km (Kecamatan):</label>' +
+                    '<input type="number" id="' + pfx + 'cfg-t2-fee" name="t2Fee" value="' + cfg.tier2Fee + '" style="width:110px; text-align:right; font-weight:700;" ' + (interactive ? '' : 'readonly') + '>' +
+                  '</div>' +
+                  '<div class="row-split" style="align-items:center;">' +
+                    '<label for="' + pfx + 'cfg-t3-fee" style="font-size:0.85rem; font-weight:700;">Radius 5,1 - 10 km (Luar Kec.):</label>' +
+                    '<input type="number" id="' + pfx + 'cfg-t3-fee" name="t3Fee" value="' + cfg.tier3Fee + '" style="width:110px; text-align:right; font-weight:700;" ' + (interactive ? '' : 'readonly') + '>' +
+                  '</div>' +
+                  '<div class="row-split" style="align-items:center; border-top:1px dashed var(--border-mid); padding-top:6px;">' +
+                    '<label for="' + pfx + 'cfg-extra-fee" style="font-size:0.85rem; font-weight:700;">Tarif per km (> 10 km):</label>' +
+                    '<input type="number" id="' + pfx + 'cfg-extra-fee" name="extraFee" value="' + cfg.extraPerKm + '" style="width:110px; text-align:right; font-weight:700;" ' + (interactive ? '' : 'readonly') + '>' +
+                  '</div>' +
+                '</div>' +
+
+                '<span class="field-label" style="font-weight:800; color:var(--brand-primary); margin-top:8px;">2. Syarat Bebas Ongkir (Opsional)</span>' +
+                '<div class="wire-card">' +
+                  '<label for="' + pfx + 'cfg-free-min" class="field-label">Minimal Belanja Bebas Ongkir (Rp):</label>' +
+                  '<input type="number" id="' + pfx + 'cfg-free-min" name="freeMin" value="' + (cfg.freeShippingMinSpend || 0) + '" placeholder="1500000" ' + (interactive ? '' : 'readonly') + '>' +
+                  '<p class="field-hint" style="margin-top:4px;">Isi 0 jika tidak ada promo bebas ongkir.</p>' +
+                '</div>' +
+              '</form>' +
+            '</div>';
+
+          dockHtml =
+            '<div class="thumb-dock">' +
+              '<div class="action-pair">' +
+                '<button type="button" data-action="nav-home">Batal</button>' +
+                '<button type="submit" form="' + pfx + 'delivery-config-form" class="btn-primary">Simpan Tarif</button>' +
+              '</div>' +
+            '</div>';
+        } else if (view.screen === 'product-form') {
+          const isEdit = Boolean(view.editingProductId);
+          const currentP = isEdit ? getProduct(view.editingProductId) : null;
+          const formId = pfx + 'product-form';
+          const nameVal = currentP ? currentP.name : '';
+          const sellVal = currentP ? currentP.sellingPrice : '';
+          const buyVal = currentP ? currentP.purchasePrice : '';
+          const stockVal = currentP ? formatQty(currentP.stockQty) : '';
+          const unitVal = currentP ? currentP.unit : 'sak';
+
+          topbarHtml =
+            '<div class="phone-topbar">' +
+              '<button type="button" class="btn-topbar" data-action="cancel-product-form">&lt; ' + (view.formReturnScreen === 'home' ? 'Beranda' : 'Stok') + '</button>' +
+              '<h2 class="screen-heading">' + (isEdit ? 'Ubah Barang' : 'Tambah Barang') + '</h2>' +
+            '</div>';
+
+          bodyHtml =
+            '<div class="phone-body">' +
+              (view.formError ? '<div class="alert-banner" role="alert"><span>' + esc(view.formError) + '</span></div>' : '') +
+              '<form id="' + formId + '" class="full-page-form" data-action="submit-product-form">' +
+                '<div class="field-group">' +
+                  '<label class="field-label" for="' + pfx + 'f-name">Nama Barang</label>' +
+                  '<input type="text" id="' + pfx + 'f-name" name="name" value="' + esc(nameVal) + '" placeholder="Contoh: Semen 50kg" required ' + (interactive ? '' : 'readonly') + '>' +
+                '</div>' +
+                '<div class="form-grid-2">' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="' + pfx + 'f-sell">Harga Jual (Rp)</label>' +
+                    '<input type="number" id="' + pfx + 'f-sell" name="sell" value="' + esc(sellVal) + '" placeholder="65000" required ' + (interactive ? '' : 'readonly') + '>' +
+                  '</div>' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="' + pfx + 'f-buy">Harga Modal (Rp)</label>' +
+                    '<input type="number" id="' + pfx + 'f-buy" name="buy" value="' + esc(buyVal) + '" placeholder="58000" required ' + (interactive ? '' : 'readonly') + '>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="field-hint">Harga Modal rahasia, tidak tampil di Kasir &amp; Struk.</p>' +
+                '<div class="form-grid-2">' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="' + pfx + 'f-stock">Stok</label>' +
+                    '<input type="text" inputmode="decimal" id="' + pfx + 'f-stock" name="stock" value="' + esc(stockVal) + '" placeholder="12,5" required ' + (interactive ? '' : 'readonly') + '>' +
+                  '</div>' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="' + pfx + 'f-unit">Satuan</label>' +
+                    '<input type="text" id="' + pfx + 'f-unit" name="unit" value="' + esc(unitVal) + '" placeholder="sak / kg / m" required ' + (interactive ? '' : 'readonly') + '>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<span class="field-label">Pilih Satuan Cepat</span>' +
+                  '<div class="unit-chips" aria-label="Satuan cepat">' +
+                    ['sak', 'kg', 'm', 'm3', 'btg', 'pcs'].map(function (u) {
+                      return '<button type="button" data-action="pick-unit" data-unit="' + u + '">' + u + '</button>';
+                    }).join('') +
+                  '</div>' +
+                '</div>' +
+                '<p class="field-hint">Stok &lt;= ' + DB_LOW_STOCK_THRESHOLD + ' otomatis ditandai Menipis oleh SQLite lokal.</p>' +
+              '</form>' +
+            '</div>';
+
+          dockHtml =
+            '<div class="thumb-dock">' +
+              '<div class="action-pair">' +
+                '<button type="button" data-action="cancel-product-form">Batal</button>' +
+                '<button type="submit" form="' + formId + '" class="btn-primary">Simpan</button>' +
+              '</div>' +
+            '</div>';
+        } else if (view.screen === 'pos') {
+          const cartInfo = computeCartDetails(view.products, view.cart);
+          const isDelivery = view.deliveryMode === 'delivery';
+          const autoShipping = isDelivery
+            ? calculateShipping(view.deliveryKm, view.deliveryConfig, cartInfo.total)
+            : { fee: 0, desc: 'Bawa Sendiri' };
+          
+          const isOverridden = view.manualShippingFee !== null && view.manualShippingFee !== undefined;
+          const activeShippingFee = isOverridden ? view.manualShippingFee : autoShipping.fee;
+          const activeShippingDesc = isOverridden
+            ? 'Tarif Manual / Diskon Kasir (Otomatis: ' + formatRp(autoShipping.fee) + ')'
+            : autoShipping.desc;
+
+          const grandTotal = cartInfo.total + (isDelivery ? activeShippingFee : 0);
+
+          topbarHtml =
+            '<div class="phone-topbar">' +
+              '<h2 class="screen-heading">Kasir</h2>' +
+              '<span class="wire-tag">' + cartInfo.rows.length + ' Item</span>' +
+            '</div>';
+
+          const pq = (view.posSearch || '').trim().toLowerCase();
+          let searchResultsHtml = '';
+          if (pq) {
+            const matches = view.products.filter(function (p) {
+              return p.name.toLowerCase().indexOf(pq) !== -1;
+            });
+            if (matches.length > 0) {
+              searchResultsHtml =
+                '<div class="quick-results" aria-label="Hasil pencarian">' +
+                  matches.map(function (p) {
+                    const out = p.stockQty <= 0;
+                    return (
+                      '<button type="button" data-action="add-to-cart" data-id="' + p.id + '" ' + (out ? 'disabled' : '') + '>' +
+                        '+ ' + esc(p.name) + ' (' + esc(formatRp(p.sellingPrice)) + ')' +
+                      '</button>'
+                    );
+                  }).join('') +
+                '</div>';
+            } else {
+              searchResultsHtml = '<p class="field-hint" style="margin-top:6px;">Barang tidak ditemukan.</p>';
+            }
+          }
+
+          searchHtml =
+            '<div class="phone-searchbar">' +
+              '<div class="field-group">' +
+                '<label class="field-label" for="' + pfx + 'pos-search">Cari Barang</label>' +
+                '<input type="search" id="' + pfx + 'pos-search" data-action="pos-search" value="' + esc(view.posSearch || '') + '" placeholder="Ketik nama semen, pasir, paku..." ' + (interactive ? '' : 'readonly') + '>' +
+              '</div>' +
+              searchResultsHtml +
+            '</div>' +
+            '<div style="padding: 0 12px 10px 12px;">' +
+              '<div class="delivery-segment" role="group" aria-label="Metode transaksi">' +
+                '<button type="button" class="segment-btn" data-action="set-delivery-mode" data-mode="pickup" aria-pressed="' + (!isDelivery ? 'true' : 'false') + '">' +
+                  ICONS.pickup +
+                  '<span>Bawa Sendiri</span>' +
+                '</button>' +
+                '<button type="button" class="segment-btn" data-action="set-delivery-mode" data-mode="delivery" aria-pressed="' + (isDelivery ? 'true' : 'false') + '">' +
+                  ICONS.truck +
+                  '<span>Kirim Armada</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>';
+
+          let deliveryBoxHtml = '';
+          if (isDelivery) {
+            deliveryBoxHtml =
+              '<div class="delivery-card">' +
+                '<div class="field-group">' +
+                  '<div class="row-split" style="align-items:center;">' +
+                    '<label class="field-label" for="' + pfx + 'del-addr">' + ICONS.mapPin + ' Alamat Kirim / Proyek</label>' +
+                    '<button type="button" class="btn-topbar" data-action="open-delivery-settings" style="padding:2px 8px; font-size:0.75rem; border:1px solid var(--border-mid); background:var(--bg-surface); color:var(--ink-secondary);">' + ICONS.settings + ' Atur Tarif</button>' +
+                  '</div>' +
+                  '<input type="text" id="' + pfx + 'del-addr" data-action="input-delivery-addr" value="' + esc(view.deliveryAddress || '') + '" placeholder="Nama jalan, nomor rumah, proyek..." ' + (interactive ? '' : 'readonly') + '>' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<span class="field-label">Jarak Radius dari Toko</span>' +
+                  '<div class="radius-row">' +
+                    '<div class="radius-chips" aria-label="Pilihan radius cepat">' +
+                      [3, 5, 10, 15].map(function (k) {
+                        return '<button type="button" class="radius-chip" data-action="pick-radius" data-km="' + k + '" aria-pressed="' + (view.deliveryKm === k ? 'true' : 'false') + '">' + k + ' km</button>';
+                      }).join('') +
+                    '</div>' +
+                    '<div style="display:flex; align-items:center; gap:4px; margin-left:auto;">' +
+                      '<label class="sr-only" for="' + pfx + 'del-km">Radius custom km</label>' +
+                      '<input type="number" step="0.5" min="0.5" id="' + pfx + 'del-km" data-action="input-delivery-km" value="' + view.deliveryKm + '" style="width:68px; padding:6px; font-weight:700; text-align:center;" ' + (interactive ? '' : 'readonly') + '>' +
+                      '<span style="font-size:0.85rem; font-weight:700;">km</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="delivery-calc-badge">' +
+                  '<div>' +
+                    '<div style="display:flex; align-items:center; gap:6px;">' +
+                      '<strong style="color:var(--brand-primary); font-size:0.95rem;">' + esc(formatRp(activeShippingFee)) + '</strong>' +
+                      (isOverridden
+                        ? '<span class="wire-tag-warn wire-tag" style="font-size:0.7rem;">Manual</span>'
+                        : '<span class="wire-tag-ok wire-tag" style="font-size:0.7rem;">Otomatis</span>') +
+                    '</div>' +
+                    '<div class="field-hint" style="margin-top:2px;">' + esc(activeShippingDesc) + '</div>' +
+                  '</div>' +
+                  '<div style="display:flex; gap:6px;">' +
+                    '<button type="button" data-action="toggle-edit-shipping" style="padding:4px 8px; font-size:0.76rem; font-weight:700; border:1px solid var(--border-mid); border-radius:4px; background:var(--bg-surface);">' +
+                      (view.isEditingShipping ? 'Tutup' : 'Ubah') +
+                    '</button>' +
+                    (isOverridden
+                      ? '<button type="button" data-action="reset-shipping-auto" style="padding:4px 8px; font-size:0.76rem; font-weight:700; border:1px solid var(--border-mid); border-radius:4px; background:var(--bg-surface); color:var(--err-ink);">Reset</button>'
+                      : '') +
+                  '</div>' +
+                '</div>' +
+                (view.isEditingShipping
+                  ? '<div style="background:var(--bg-surface); padding:8px 10px; border-radius:6px; border:1px solid var(--border-mid); display:flex; align-items:center; gap:8px;">' +
+                      '<label for="' + pfx + 'manual-ship-val" style="font-size:0.82rem; font-weight:700;">Ongkir Baru (Rp):</label>' +
+                      '<input type="number" id="' + pfx + 'manual-ship-val" style="width:110px; padding:4px 6px; font-weight:800;" value="' + activeShippingFee + '" ' + (interactive ? '' : 'readonly') + '>' +
+                      '<button type="button" data-action="apply-manual-shipping" class="btn-primary" style="padding:4px 10px; font-size:0.8rem;">Terapkan</button>' +
+                    '</div>'
+                  : '') +
+              '</div>';
+          }
+
+          if (cartInfo.rows.length === 0) {
+            bodyHtml =
+              '<div class="phone-body">' +
+                deliveryBoxHtml +
+                '<div class="state-box">' +
+                  '<span class="icon-badge icon-badge-amber">' + ICONS.cashier + '</span>' +
+                  '<strong>Keranjang kosong</strong>' +
+                  '<p class="field-hint">Ketuk barang di atas untuk mulai transaksi.</p>' +
+                '</div>' +
+              '</div>';
+          } else {
+            const cartCards = cartInfo.rows.map(function (row) {
+              const p = row.product;
+              const qtyInputId = pfx + 'qty-' + p.id;
+              return (
+                '<li class="wire-card ' + (row.overStock || row.invalidZero ? 'wire-card-error' : '') + '">' +
+                  '<div class="row-split">' +
+                    '<div>' +
+                      '<p class="item-name">' + esc(p.name) + '</p>' +
+                      '<p class="item-meta">' + esc(formatRp(p.sellingPrice)) + '/' + esc(p.unit) + ' | Stok: <strong>' + esc(formatQty(p.stockQty)) + '</strong></p>' +
+                    '</div>' +
+                    '<button type="button" data-action="remove-cart-line" data-id="' + p.id + '" aria-label="Hapus ' + esc(p.name) + '">x</button>' +
+                  '</div>' +
+                  '<div class="qty-controls">' +
+                    '<div class="stepper-group">' +
+                      '<button type="button" data-action="step-qty" data-id="' + p.id + '" data-delta="-1" aria-label="Kurangi 1 ' + esc(p.name) + '">-</button>' +
+                      '<div>' +
+                        '<label class="sr-only" for="' + qtyInputId + '">Qty ' + esc(p.name) + '</label>' +
+                        '<input type="text" inputmode="decimal" id="' + qtyInputId + '" class="qty-input" data-action="input-qty" data-id="' + p.id + '" value="' + esc(row.rawQty) + '" aria-invalid="' + ((row.overStock || row.invalidZero) ? 'true' : 'false') + '" ' + (interactive ? '' : 'readonly') + '>' +
+                      '</div>' +
+                      '<button type="button" data-action="step-qty" data-id="' + p.id + '" data-delta="1" aria-label="Tambah 1 ' + esc(p.name) + '">+</button>' +
+                      '<button type="button" data-action="step-qty" data-id="' + p.id + '" data-delta="0.5" aria-label="Tambah 0,5 ' + esc(p.name) + '">+0,5</button>' +
+                    '</div>' +
+                    '<strong>' + esc(formatRp(row.subtotal)) + '</strong>' +
+                  '</div>' +
+                  (row.overStock
+                    ? '<div class="alert-banner" role="alert">' +
+                        '<span>Melebihi stok! Sisa ' + esc(formatQty(p.stockQty)) + ' ' + esc(p.unit) + ' (diminta ' + esc(formatQty(row.qty)) + ').</span>' +
+                        '<button type="button" data-action="cap-qty-to-stock" data-id="' + p.id + '">Pakai Maks (' + esc(formatQty(p.stockQty)) + ' ' + esc(p.unit) + ')</button>' +
+                      '</div>'
+                    : '') +
+                  (row.invalidZero
+                    ? '<div class="alert-banner" role="alert"><span>Qty harus &gt; 0.</span></div>'
+                    : '') +
+                '</li>'
+              );
+            }).join('');
+            bodyHtml = '<div class="phone-body">' + deliveryBoxHtml + '<ul class="wire-list">' + cartCards + '</ul></div>';
+          }
+
+          const canCheckout = cartInfo.rows.length > 0 && !cartInfo.hasError;
+          const checkoutLabel = cartInfo.hasStockError
+            ? 'Stok Tidak Cukup'
+            : (cartInfo.rows.length === 0 ? 'Bayar' : 'Bayar ' + formatRp(grandTotal));
+
+          dockHtml =
+            '<div class="thumb-dock">' +
+              (isDelivery
+                ? '<div class="breakdown-row">' +
+                    '<span>Subtotal Barang:</span>' +
+                    '<span>' + esc(formatRp(cartInfo.total)) + '</span>' +
+                  '</div>' +
+                  '<div class="breakdown-row">' +
+                    '<span>Ongkos Kirim (' + view.deliveryKm + ' km):</span>' +
+                    '<span style="font-weight:700;">' + esc(formatRp(activeShippingFee)) + '</span>' +
+                  '</div>' +
+                  '<div class="total-strip" style="border-top:1px dashed var(--border-mid); padding-top:4px;">' +
+                    '<span class="total-label">Total Tagihan</span>' +
+                    '<span class="total-amount">' + esc(formatRp(grandTotal)) + '</span>' +
+                  '</div>'
+                : '<div class="total-strip">' +
+                    '<span class="total-label">Total</span>' +
+                    '<span class="total-amount">' + esc(formatRp(grandTotal)) + '</span>' +
+                  '</div>') +
+              '<button type="button" class="btn-primary full-cta" data-action="go-checkout" ' + (canCheckout ? '' : 'disabled') + '>' +
+                esc(checkoutLabel) +
+              '</button>' +
+            '</div>';
+
+          navHtml = renderBottomNav('pos');
+        } else if (view.screen === 'cash') {
+          const cartInfo = computeCartDetails(view.products, view.cart);
+          const isDelivery = view.deliveryMode === 'delivery';
+          const autoShipping = isDelivery
+            ? calculateShipping(view.deliveryKm, view.deliveryConfig, cartInfo.total)
+            : { fee: 0 };
+          const activeShippingFee = (view.manualShippingFee !== null && view.manualShippingFee !== undefined)
+            ? view.manualShippingFee
+            : autoShipping.fee;
+
+          const grandTotal = cartInfo.total + (isDelivery ? activeShippingFee : 0);
+          const paid = parseRp(view.cashInput);
+          const diff = paid - grandTotal;
+          const enough = paid >= grandTotal && grandTotal > 0;
+          const quickAmounts = buildQuickCashOptions(grandTotal);
+
+          topbarHtml =
+            '<div class="phone-topbar">' +
+              '<button type="button" class="btn-topbar" data-action="back-to-pos">&lt; Kasir</button>' +
+              '<h2 class="screen-heading">Bayar Tunai</h2>' +
+            '</div>';
+
+          const chipsHtml = quickAmounts.map(function (amt, idx) {
+            const label = idx === 0 ? ('Pas ' + formatRp(amt)) : formatRp(amt);
+            return '<button type="button" data-action="quick-cash" data-amount="' + amt + '">' + esc(label) + '</button>';
+          }).join('');
+
+          bodyHtml =
+            '<div class="phone-body">' +
+              '<div class="cash-summary">' +
+                (isDelivery
+                  ? '<div class="breakdown-row" style="color:var(--brand-tint-ink); font-weight:600;">' +
+                      '<span>Barang: ' + esc(formatRp(cartInfo.total)) + '</span>' +
+                      '<span>Ongkir: ' + esc(formatRp(activeShippingFee)) + '</span>' +
+                    '</div>'
+                  : '') +
+                '<div class="total-strip">' +
+                  '<span class="total-label" style="color:var(--brand-tint-ink);">' + (isDelivery ? 'Total Tagihan' : 'Total') + '</span>' +
+                  '<span class="total-amount" style="color:var(--brand-tint-ink);">' + esc(formatRp(grandTotal)) + '</span>' +
+                '</div>' +
+                '<div class="total-strip ' + (enough ? 'cash-change-row' : 'cash-change-err') + '">' +
+                  '<span style="font-weight:700;">Kembali</span>' +
+                  '<strong style="font-size:1.08rem;">' + (enough ? esc(formatRp(diff)) : 'Kurang ' + esc(formatRp(Math.abs(diff)))) + '</strong>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="field-group">' +
+                '<label class="field-label" for="' + pfx + 'cash-received">Uang Diterima (Rp)</label>' +
+                '<input type="text" inputmode="numeric" id="' + pfx + 'cash-received" data-action="cash-input" value="' + esc(formatRp(paid).replace('Rp ', '')) + '" aria-invalid="' + (enough ? 'false' : 'true') + '" ' + (interactive ? '' : 'readonly') + '>' +
+              '</div>' +
+
+              '<div class="cash-chips" aria-label="Pecahan cepat">' + chipsHtml + '</div>' +
+
+              '<div class="keypad-grid" aria-label="Keypad nominal">' +
+                ['7', '8', '9', '4', '5', '6', '1', '2', '3', '000', '0'].map(function (k) {
+                  return '<button type="button" data-action="keypad" data-key="' + k + '">' + k + '</button>';
+                }).join('') +
+                '<button type="button" data-action="keypad" data-key="BACK">Hapus</button>' +
+              '</div>' +
+            '</div>';
+
+          dockHtml =
+            '<div class="thumb-dock">' +
+              '<button type="button" class="btn-primary full-cta" data-action="confirm-payment" ' + (enough ? '' : 'disabled') + '>' +
+                (enough ? 'Konfirmasi &amp; Struk' : 'Uang Kurang') +
+              '</button>' +
+            '</div>';
+        } else if (view.screen === 'receipt') {
+          const r = view.lastReceipt;
+          const hasDelivery = r.deliveryMode === 'delivery' && r.shippingFee > 0;
+
+          topbarHtml =
+            '<div class="phone-topbar">' +
+              '<button type="button" class="btn-topbar" data-action="nav-home">&lt; Beranda</button>' +
+              '<h2 class="screen-heading">Struk</h2>' +
+              '<span class="wire-tag wire-tag-ok">Lunas</span>' +
+            '</div>';
+
+          const linesHtml = r.items.map(function (it) {
+            return (
+              '<div>' +
+                '<div><strong>' + esc(it.name) + '</strong></div>' +
+                '<div class="receipt-line">' +
+                  '<span>' + esc(formatQty(it.qty)) + ' ' + esc(it.unit) + ' x ' + esc(formatRp(it.unitPrice)) + '</span>' +
+                  '<span>' + esc(formatRp(it.subtotal)) + '</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          bodyHtml =
+            '<div class="phone-body">' +
+              '<div class="receipt-paper" aria-label="Pratinjau struk">' +
+                '<div class="receipt-center">' +
+                  '<div class="receipt-logo-box">' + ICONS.home + '<span>[LOGO TOKO]</span></div>' +
+                  '<div><strong>[NAMA TOKO]</strong></div>' +
+                  '<div>[ALAMAT TOKO]</div>' +
+                '</div>' +
+                '<hr class="receipt-rule">' +
+                '<div class="receipt-line"><span>Tgl:</span><span>' + esc(r.dateTime) + '</span></div>' +
+                '<div class="receipt-line"><span>ID:</span><span>' + esc(r.receiptNo) + '</span></div>' +
+                '<hr class="receipt-rule">' +
+                linesHtml +
+                (hasDelivery
+                  ? '<hr class="receipt-rule">' +
+                    '<div class="receipt-line"><span>Pengiriman:</span><strong>Kirim Armada Toko</strong></div>' +
+                    '<div class="receipt-line"><span>Tujuan:</span><span>' + esc(r.deliveryAddress || '-') + '</span></div>' +
+                    '<div class="receipt-line"><span>Ongkir (Radius ' + r.deliveryKm + ' km):</span><span>' + esc(formatRp(r.shippingFee)) + '</span></div>'
+                  : '') +
+                '<hr class="receipt-rule">' +
+                '<div class="receipt-line"><strong>TOTAL</strong><strong>' + esc(formatRp(r.total)) + '</strong></div>' +
+                '<div class="receipt-line"><span>Tunai</span><span>' + esc(formatRp(r.paid)) + '</span></div>' +
+                '<div class="receipt-line"><strong>Kembali</strong><strong>' + esc(formatRp(r.change)) + '</strong></div>' +
+                '<hr class="receipt-rule">' +
+                '<div class="receipt-center">Terima kasih sudah berbelanja.</div>' +
+              '</div>' +
+              (r.actionNote
+                ? '<div class="status-banner" role="status">' + esc(r.actionNote) + '</div>'
+                : '') +
+            '</div>';
+
+          dockHtml =
+            '<div class="thumb-dock">' +
+              '<div class="action-pair">' +
+                '<button type="button" class="btn-primary" data-action="print-receipt">' + ICONS.print + '<span>Cetak</span></button>' +
+                '<button type="button" data-action="share-receipt">' + ICONS.share + '<span>Bagikan</span></button>' +
+              '</div>' +
+              '<button type="button" class="full-cta" data-action="new-sale">+ Transaksi Baru</button>' +
+            '</div>';
+        }
+
+        if (view.sheet && view.sheet.type === 'delete') {
+          const p = view.products.find(function (item) { return item.id === view.sheet.productId; });
+          if (p) {
+            sheetHtml =
+              '<div class="sheet-backdrop">' +
+                '<div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="' + pfx + 'del-title">' +
+                  '<h3 id="' + pfx + 'del-title" style="margin:0; font-size:1rem; color:var(--err-ink);">Hapus Barang?</h3>' +
+                  '<p class="item-meta"><strong>' + esc(p.name) + '</strong> akan dihapus. Struk lama tetap aman.</p>' +
+                  '<div class="action-pair">' +
+                    '<button type="button" data-action="close-sheet">Batal</button>' +
+                    '<button type="button" class="btn-danger-text" data-action="confirm-delete" data-id="' + p.id + '">Hapus</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          }
+        }
+
+        return (
+          '<div class="phone-shell">' +
+            '<div class="phone-statusbar">' +
+              '<span>13:05</span>' +
+              '<span>' + statusRight + '</span>' +
+            '</div>' +
+            topbarHtml +
+            searchHtml +
+            bodyHtml +
+            dockHtml +
+            navHtml +
+            sheetHtml +
+          '</div>'
+        );
+      }
+
+      function trapFocusInModal(modalEl, onClose) {
+        const focusables = modalEl.querySelectorAll(
+          'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return function () {};
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        function handleKey(e) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            onClose();
+            return;
+          }
+          if (e.key !== 'Tab') return;
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+
+        modalEl.addEventListener('keydown', handleKey);
+        first.focus();
+        return function () {
+          modalEl.removeEventListener('keydown', handleKey);
+        };
+      }
+
+      function updateTapMeter() {
+        const badge = document.getElementById('tap-count-display');
+        const trail = document.getElementById('tap-trail-text');
+        if (!badge || !trail) return;
+        badge.textContent = state.tapsFromCart + ' / 3';
+        if (state.tapSteps.length === 0) {
+          trail.textContent = 'Siap diuji dari layar Kasir (0 ketukan).';
+        } else {
+          trail.textContent = state.tapSteps.join(' -> ');
+        }
+      }
+
+      function updatePresetButtons() {
+        const btns = document.querySelectorAll('#preset-buttons .preset-btn');
+        btns.forEach(function (btn) {
+          const active = btn.getAttribute('data-preset') === state.activePreset;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function renderSimulator(preserveFocusId, caretPos) {
+        if (releaseSheetTrap) {
+          releaseSheetTrap();
+          releaseSheetTrap = null;
+        }
+        const mount = document.getElementById('sim-mount');
+        mount.innerHTML = renderPhoneFrame(state, true);
+        updateTapMeter();
+        updatePresetButtons();
+
+        if (preserveFocusId) {
+          const input = document.getElementById(preserveFocusId);
+          if (input) {
+            input.focus();
+            if (typeof caretPos === 'number' && input.setSelectionRange) {
+              try { input.setSelectionRange(caretPos, caretPos); } catch (_) {}
+            }
+          }
+        } else if (state.sheet) {
+          const dialog = mount.querySelector('[role="dialog"]');
+          if (dialog) {
+            releaseSheetTrap = trapFocusInModal(dialog, closeSheet);
+          }
+        }
+      }
+
+      function closeSheet() {
+        state.sheet = null;
+        state.formError = '';
+        renderSimulator();
+        if (lastTriggerSelector) {
+          const trigger = document.querySelector('#sim-mount ' + lastTriggerSelector);
+          if (trigger) trigger.focus();
+          lastTriggerSelector = null;
+        }
+      }
+
+      function applyPreset(preset) {
+        state.activePreset = preset;
+        state.invLoading = false;
+        state.invLowOnly = false;
+        state.sheet = null;
+        state.openMenuId = null;
+        state.formError = '';
+        state.isEditingShipping = false;
+
+        if (state.products.length === 0 && preset !== 'inv-empty') {
+          state.products = clone(state.backupProducts.length ? state.backupProducts : INITIAL_PRODUCTS);
+        }
+
+        if (preset === 'home') {
+          state.screen = 'home';
+        } else if (preset === 'inv-filled') {
+          state.screen = 'inventory';
+          state.openMenuId = state.products[0] ? state.products[0].id : null;
+        } else if (preset === 'inv-empty') {
+          state.backupProducts = state.products.length ? clone(state.products) : clone(INITIAL_PRODUCTS);
+          state.products = [];
+          state.screen = 'inventory';
+        } else if (preset === 'inv-loading') {
+          state.screen = 'inventory';
+          state.invLoading = true;
+        } else if (preset === 'form-add') {
+          state.screen = 'product-form';
+          state.formReturnScreen = 'home';
+          state.editingProductId = null;
+        } else if (preset === 'settings-delivery') {
+          state.screen = 'delivery-settings';
+        } else if (preset === 'pos-pickup') {
+          state.products = clone(INITIAL_PRODUCTS);
+          state.cart = [
+            { productId: 1, qty: 2.5, rawQty: '2,5' },
+            { productId: 3, qty: 0.5, rawQty: '0,5' }
+          ];
+          state.deliveryMode = 'pickup';
+          state.manualShippingFee = null;
+          state.screen = 'pos';
+          state.tapsFromCart = 0;
+          state.tapSteps = [];
+        } else if (preset === 'pos-delivery') {
+          state.products = clone(INITIAL_PRODUCTS);
+          state.cart = [
+            { productId: 1, qty: 2.5, rawQty: '2,5' },
+            { productId: 3, qty: 0.5, rawQty: '0,5' }
+          ];
+          state.deliveryMode = 'delivery';
+          state.deliveryKm = 5;
+          state.manualShippingFee = null;
+          state.screen = 'pos';
+          state.tapsFromCart = 0;
+          state.tapSteps = [];
+        } else if (preset === 'pos-error') {
+          state.products = clone(INITIAL_PRODUCTS);
+          state.cart = [
+            { productId: 1, qty: 6.0, rawQty: '6,0' },
+            { productId: 3, qty: 0.5, rawQty: '0,5' }
+          ];
+          state.deliveryMode = 'pickup';
+          state.manualShippingFee = null;
+          state.screen = 'pos';
+          state.tapsFromCart = 0;
+          state.tapSteps = [];
+        } else if (preset === 'cash-entry') {
+          state.products = clone(INITIAL_PRODUCTS);
+          state.cart = [
+            { productId: 1, qty: 2.5, rawQty: '2,5' },
+            { productId: 3, qty: 0.5, rawQty: '0,5' }
+          ];
+          state.deliveryMode = 'delivery';
+          state.deliveryKm = 5;
+          state.manualShippingFee = null;
+          const shp = calculateShipping(5, state.deliveryConfig, 182500);
+          state.cashInput = '250000';
+          state.cashTouched = false;
+          state.tapsFromCart = 1;
+          state.tapSteps = ['1. Bayar (Kirim 5 km)'];
+          state.screen = 'cash';
+        } else if (preset === 'receipt') {
+          state.screen = 'receipt';
+          state.lastReceipt = {
+            receiptNo: 'TRX-20261124-0001',
+            dateTime: '24/11/2026 13:05 WIB',
+            deliveryMode: 'delivery',
+            deliveryAddress: 'Jl. Raya Cempaka No. 42 (Proyek Ruko)',
+            deliveryKm: 5,
+            shippingFee: 35000,
+            items: [
+              { name: 'Semen Portland 50kg', qty: 2.5, unit: 'sak', unitPrice: 65000, subtotal: 162500 },
+              { name: 'Paku Payung 7cm', qty: 0.5, unit: 'kg', unitPrice: 40000, subtotal: 20000 }
+            ],
+            total: 217500,
+            paid: 250000,
+            change: 32500,
+            actionNote: ''
+          };
+        }
+
+        renderSimulator();
+        announce('Menampilkan ' + preset);
+      }
+
+      function renderAllScreensBoard() {
+        const board = document.getElementById('board-mount');
+        const sampleProducts = clone(INITIAL_PRODUCTS);
+        const frames = [
+          {
+            title: '0. Beranda (Statistik Ikon + Menu Cepat)',
+            view: {
+              id: '0',
+              screen: 'home',
+              products: sampleProducts,
+              receiptCounter: state.receiptCounter,
+              lastReceipt: clone(state.lastReceipt),
+              sheet: null
+            }
+          },
+          {
+            title: '1A. Daftar Stok (Kebab Menu: Ubah & Hapus)',
+            view: {
+              id: '1a',
+              screen: 'inventory',
+              invLoading: false,
+              invSearch: '',
+              invLowOnly: false,
+              products: sampleProducts,
+              openMenuId: 1,
+              cart: [],
+              sheet: null
+            }
+          },
+          {
+            title: '1B. Daftar Stok (Empty State)',
+            view: {
+              id: '1b',
+              screen: 'inventory',
+              invLoading: false,
+              invSearch: '',
+              invLowOnly: false,
+              products: [],
+              openMenuId: null,
+              cart: [],
+              sheet: null
+            }
+          },
+          {
+            title: '2. Form Barang (Halaman Penuh, Tanpa Stok Min)',
+            view: {
+              id: '2',
+              screen: 'product-form',
+              formReturnScreen: 'home',
+              editingProductId: null,
+              products: sampleProducts,
+              cart: [],
+              sheet: null,
+              formError: ''
+            }
+          },
+          {
+            title: '3A. Kasir (Bawa Sendiri / Ambil di Toko)',
+            view: {
+              id: '3a',
+              screen: 'pos',
+              posSearch: '',
+              products: sampleProducts,
+              cart: [
+                { productId: 1, qty: 2.5, rawQty: '2,5' },
+                { productId: 3, qty: 0.5, rawQty: '0,5' }
+              ],
+              deliveryMode: 'pickup',
+              deliveryAddress: '',
+              deliveryKm: 0,
+              deliveryConfig: state.deliveryConfig,
+              manualShippingFee: null,
+              isEditingShipping: false,
+              sheet: null
+            }
+          },
+          {
+            title: '3B. Kasir (Kirim Armada + Hitung Radius Otomatis)',
+            view: {
+              id: '3b',
+              screen: 'pos',
+              posSearch: '',
+              products: sampleProducts,
+              cart: [
+                { productId: 1, qty: 2.5, rawQty: '2,5' },
+                { productId: 3, qty: 0.5, rawQty: '0,5' }
+              ],
+              deliveryMode: 'delivery',
+              deliveryAddress: 'Jl. Raya Cempaka No. 42 (Proyek Ruko)',
+              deliveryKm: 5,
+              deliveryConfig: state.deliveryConfig,
+              manualShippingFee: null,
+              isEditingShipping: false,
+              sheet: null
+            }
+          },
+          {
+            title: '3C. Kasir (Error Qty > Stok)',
+            view: {
+              id: '3c',
+              screen: 'pos',
+              posSearch: '',
+              products: sampleProducts,
+              cart: [
+                { productId: 1, qty: 6.0, rawQty: '6,0' },
+                { productId: 3, qty: 0.5, rawQty: '0,5' }
+              ],
+              deliveryMode: 'pickup',
+              deliveryAddress: '',
+              deliveryKm: 0,
+              deliveryConfig: state.deliveryConfig,
+              manualShippingFee: null,
+              isEditingShipping: false,
+              sheet: null
+            }
+          },
+          {
+            title: '4. Bayar Tunai (Termasuk Ongkir Rp 217.500)',
+            view: {
+              id: '4',
+              screen: 'cash',
+              products: sampleProducts,
+              cart: [
+                { productId: 1, qty: 2.5, rawQty: '2,5' },
+                { productId: 3, qty: 0.5, rawQty: '0,5' }
+              ],
+              deliveryMode: 'delivery',
+              deliveryAddress: 'Jl. Raya Cempaka No. 42 (Proyek Ruko)',
+              deliveryKm: 5,
+              deliveryConfig: state.deliveryConfig,
+              manualShippingFee: null,
+              cashInput: '250000',
+              sheet: null
+            }
+          },
+          {
+            title: '5. Struk (Rincian Ongkir & Pengiriman Toko)',
+            view: {
+              id: '5',
+              screen: 'receipt',
+              products: sampleProducts,
+              cart: [],
+              lastReceipt: {
+                receiptNo: 'TRX-20261124-0001',
+                dateTime: '24/11/2026 13:05 WIB',
+                deliveryMode: 'delivery',
+                deliveryAddress: 'Jl. Raya Cempaka No. 42 (Proyek Ruko)',
+                deliveryKm: 5,
+                shippingFee: 35000,
+                items: [
+                  { name: 'Semen Portland 50kg', qty: 2.5, unit: 'sak', unitPrice: 65000, subtotal: 162500 },
+                  { name: 'Paku Payung 7cm', qty: 0.5, unit: 'kg', unitPrice: 40000, subtotal: 20000 }
+                ],
+                total: 217500,
+                paid: 250000,
+                change: 32500,
+                actionNote: ''
+              },
+              sheet: null
+            }
+          },
+          {
+            title: '6. Pengaturan Tarif Toko (Form Tarif per KM)',
+            view: {
+              id: '6',
+              screen: 'delivery-settings',
+              deliveryConfig: state.deliveryConfig,
+              products: sampleProducts,
+              cart: [],
+              sheet: null
+            }
+          }
+        ];
+
+        board.innerHTML = frames.map(function (f) {
+          return (
+            '<article class="overview-item">' +
+              '<h2 class="overview-caption">' + esc(f.title) + '</h2>' +
+              renderPhoneFrame(f.view, false) +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* Close open kebab menu on Escape */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && state.openMenuId !== null && !state.sheet) {
+          state.openMenuId = null;
+          renderSimulator();
+        }
+      });
+
+      /* Event Delegation */
+      document.getElementById('sim-mount').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) {
+          if (state.openMenuId !== null && !e.target.closest('.kebab-popover')) {
+            state.openMenuId = null;
+            renderSimulator();
+          }
+          return;
+        }
+        if (btn.disabled) return;
+
+        const action = btn.getAttribute('data-action');
+        const id = Number(btn.getAttribute('data-id') || 0);
+
+        if (action === 'nav-home') {
+          state.screen = 'home';
+          state.invLoading = false;
+          state.openMenuId = null;
+          state.activePreset = 'home';
+          renderSimulator();
+        } else if (action === 'nav-pos') {
+          state.screen = 'pos';
+          state.invLoading = false;
+          state.openMenuId = null;
+          state.activePreset = state.deliveryMode === 'delivery' ? 'pos-delivery' : 'pos-pickup';
+          renderSimulator();
+        } else if (action === 'nav-inventory') {
+          state.screen = 'inventory';
+          state.invLoading = false;
+          state.invLowOnly = false;
+          state.openMenuId = null;
+          state.activePreset = state.products.length === 0 ? 'inv-empty' : 'inv-filled';
+          renderSimulator();
+        } else if (action === 'set-delivery-mode') {
+          state.deliveryMode = btn.getAttribute('data-mode') || 'pickup';
+          state.activePreset = state.deliveryMode === 'delivery' ? 'pos-delivery' : 'pos-pickup';
+          renderSimulator();
+        } else if (action === 'pick-radius') {
+          state.deliveryKm = Number(btn.getAttribute('data-km') || 5);
+          state.manualShippingFee = null; // reset override on radius chip change
+          renderSimulator();
+        } else if (action === 'toggle-edit-shipping') {
+          state.isEditingShipping = !state.isEditingShipping;
+          renderSimulator();
+        } else if (action === 'apply-manual-shipping') {
+          const inputEl = document.getElementById('sim-manual-ship-val');
+          if (inputEl) {
+            state.manualShippingFee = Math.max(0, parseInt(inputEl.value, 10) || 0);
+            state.isEditingShipping = false;
+            renderSimulator();
+          }
+        } else if (action === 'reset-shipping-auto') {
+          state.manualShippingFee = null;
+          state.isEditingShipping = false;
+          renderSimulator();
+        } else if (action === 'open-delivery-settings' || action === 'home-open-delivery-settings') {
+          state.screen = 'delivery-settings';
+          state.activePreset = 'settings-delivery';
+          renderSimulator();
+        } else if (action === 'home-add-product') {
+          state.formReturnScreen = 'home';
+          state.screen = 'product-form';
+          state.editingProductId = null;
+          state.formError = '';
+          state.activePreset = 'form-add';
+          renderSimulator('sim-f-name', 0);
+        } else if (action === 'home-filter-low') {
+          state.screen = 'inventory';
+          state.invLoading = false;
+          state.invLowOnly = true;
+          state.openMenuId = null;
+          state.activePreset = 'inv-filled';
+          renderSimulator();
+        } else if (action === 'home-last-receipt') {
+          state.screen = 'receipt';
+          state.lastReceipt.actionNote = '';
+          state.activePreset = 'receipt';
+          renderSimulator();
+        } else if (action === 'clear-inv-search') {
+          state.invSearch = '';
+          renderSimulator('sim-inv-search', 0);
+        } else if (action === 'clear-low-filter' || action === 'reset-inv-filters') {
+          state.invLowOnly = false;
+          state.invSearch = '';
+          renderSimulator();
+        } else if (action === 'toggle-item-menu') {
+          state.openMenuId = state.openMenuId === id ? null : id;
+          renderSimulator();
+        } else if (action === 'open-add-product') {
+          state.formReturnScreen = 'inventory';
+          state.screen = 'product-form';
+          state.editingProductId = null;
+          state.openMenuId = null;
+          state.formError = '';
+          state.activePreset = 'form-add';
+          renderSimulator('sim-f-name', 0);
+        } else if (action === 'edit-product') {
+          state.openMenuId = null;
+          state.formReturnScreen = 'inventory';
+          state.screen = 'product-form';
+          state.editingProductId = id;
+          state.formError = '';
+          state.activePreset = 'form-add';
+          renderSimulator('sim-f-name', 0);
+        } else if (action === 'cancel-product-form') {
+          state.screen = state.formReturnScreen || 'inventory';
+          state.editingProductId = null;
+          state.formError = '';
+          state.activePreset = state.screen === 'home'
+            ? 'home'
+            : (state.products.length === 0 ? 'inv-empty' : 'inv-filled');
+          renderSimulator();
+        } else if (action === 'delete-product') {
+          lastTriggerSelector = '[data-action="toggle-item-menu"][data-id="' + id + '"]';
+          state.openMenuId = null;
+          state.sheet = { type: 'delete', productId: id };
+          renderSimulator();
+        } else if (action === 'confirm-delete') {
+          state.products = state.products.filter(function (p) { return p.id !== id; });
+          state.cart = state.cart.filter(function (c) { return c.productId !== id; });
+          state.openMenuId = null;
+          state.sheet = null;
+          renderSimulator();
+        } else if (action === 'close-sheet') {
+          closeSheet();
+        } else if (action === 'pick-unit') {
+          const unitInput = document.getElementById('sim-f-unit');
+          if (unitInput) {
+            unitInput.value = btn.getAttribute('data-unit') || 'pcs';
+            unitInput.focus();
+          }
+        } else if (action === 'add-to-cart') {
+          const p = getProduct(id);
+          if (!p) return;
+          const existing = state.cart.find(function (c) { return c.productId === id; });
+          if (existing) {
+            const nextQty = Math.round((existing.qty + 1) * 1000) / 1000;
+            existing.qty = nextQty;
+            existing.rawQty = formatQty(nextQty);
+          } else {
+            const initQty = p.stockQty >= 1 ? 1 : p.stockQty;
+            state.cart.push({ productId: id, qty: initQty, rawQty: formatQty(initQty) });
+          }
+          state.tapsFromCart = 0;
+          state.tapSteps = [];
+          renderSimulator();
+        } else if (action === 'remove-cart-line') {
+          state.cart = state.cart.filter(function (c) { return c.productId !== id; });
+          renderSimulator();
+        } else if (action === 'step-qty') {
+          const delta = parseFloat(btn.getAttribute('data-delta') || '0');
+          const line = state.cart.find(function (c) { return c.productId === id; });
+          if (!line) return;
+          const next = Math.max(0.5, Math.round((line.qty + delta) * 1000) / 1000);
+          line.qty = next;
+          line.rawQty = formatQty(next);
+          renderSimulator();
+        } else if (action === 'cap-qty-to-stock') {
+          const p = getProduct(id);
+          const line = state.cart.find(function (c) { return c.productId === id; });
+          if (p && line) {
+            line.qty = p.stockQty;
+            line.rawQty = formatQty(p.stockQty);
+            state.activePreset = state.deliveryMode === 'delivery' ? 'pos-delivery' : 'pos-pickup';
+            renderSimulator();
+          }
+        } else if (action === 'go-checkout') {
+          const cartInfo = computeCartDetails(state.products, state.cart);
+          if (cartInfo.rows.length === 0 || cartInfo.hasError) return;
+          const isDelivery = state.deliveryMode === 'delivery';
+          const autoShp = isDelivery ? calculateShipping(state.deliveryKm, state.deliveryConfig, cartInfo.total) : { fee: 0 };
+          const fee = (state.manualShippingFee !== null) ? state.manualShippingFee : autoShp.fee;
+          const grandTotal = cartInfo.total + (isDelivery ? fee : 0);
+          state.screen = 'cash';
+          state.cashInput = String(grandTotal);
+          state.cashTouched = false;
+          state.tapsFromCart = 1;
+          state.tapSteps = isDelivery ? ['1. Bayar (Kirim ' + state.deliveryKm + ' km)'] : ['1. Bayar'];
+          state.activePreset = 'cash-entry';
+          renderSimulator();
+        } else if (action === 'back-to-pos') {
+          state.screen = 'pos';
+          state.tapsFromCart = 0;
+          state.tapSteps = [];
+          state.activePreset = state.deliveryMode === 'delivery' ? 'pos-delivery' : 'pos-pickup';
+          renderSimulator();
+        } else if (action === 'quick-cash') {
+          const amt = btn.getAttribute('data-amount') || '0';
+          state.cashInput = amt;
+          state.cashTouched = true;
+          state.tapsFromCart += 1;
+          state.tapSteps.push(state.tapsFromCart + '. ' + formatRp(amt));
+          renderSimulator();
+        } else if (action === 'keypad') {
+          const key = btn.getAttribute('data-key');
+          let raw = state.cashTouched ? state.cashInput : '';
+          if (key === 'BACK') {
+            raw = raw.slice(0, -1);
+          } else {
+            raw = (raw + key).replace(/^0+/, '') || '0';
+          }
+          state.cashInput = raw || '0';
+          state.cashTouched = true;
+          renderSimulator();
+        } else if (action === 'confirm-payment') {
+          const cartInfo = computeCartDetails(state.products, state.cart);
+          const isDelivery = state.deliveryMode === 'delivery';
+          const autoShp = isDelivery ? calculateShipping(state.deliveryKm, state.deliveryConfig, cartInfo.total) : { fee: 0 };
+          const fee = (state.manualShippingFee !== null) ? state.manualShippingFee : autoShp.fee;
+          const grandTotal = cartInfo.total + (isDelivery ? fee : 0);
+          const paid = parseRp(state.cashInput);
+          if (paid < grandTotal || cartInfo.rows.length === 0) return;
+
+          cartInfo.rows.forEach(function (row) {
+            row.product.stockQty = Math.max(0, Math.round((row.product.stockQty - row.qty) * 1000) / 1000);
+          });
+
+          state.tapsFromCart += 1;
+          state.tapSteps.push(state.tapsFromCart + '. Konfirmasi');
+          state.receiptCounter += 1;
+
+          state.lastReceipt = {
+            receiptNo: 'TRX-20261124-' + String(state.receiptCounter).padStart(4, '0'),
+            dateTime: '24/11/2026 13:05 WIB',
+            deliveryMode: state.deliveryMode,
+            deliveryAddress: isDelivery ? state.deliveryAddress : '',
+            deliveryKm: isDelivery ? state.deliveryKm : 0,
+            shippingFee: isDelivery ? fee : 0,
+            items: cartInfo.rows.map(function (r) {
+              return {
+                name: r.product.name,
+                qty: r.qty,
+                unit: r.product.unit,
+                unitPrice: r.product.sellingPrice,
+                subtotal: r.subtotal
+              };
+            }),
+            total: grandTotal,
+            paid: paid,
+            change: paid - grandTotal,
+            actionNote: 'Selesai dalam ' + state.tapsFromCart + ' ketukan.'
+          };
+
+          state.screen = 'receipt';
+          state.activePreset = 'receipt';
+          renderSimulator();
+          renderAllScreensBoard();
+        } else if (action === 'print-receipt') {
+          state.lastReceipt.actionNote = 'Mengirim ESC/POS 58mm ke printer Bluetooth...';
+          renderSimulator();
+        } else if (action === 'share-receipt') {
+          state.lastReceipt.actionNote = 'Membuka lembar Bagikan PDF struk...';
+          renderSimulator();
+        } else if (action === 'new-sale') {
+          state.cart = [];
+          state.screen = 'pos';
+          state.deliveryMode = 'pickup';
+          state.manualShippingFee = null;
+          state.tapsFromCart = 0;
+          state.tapSteps = [];
+          state.activePreset = 'pos-pickup';
+          renderSimulator();
+        }
+      });
+
+      document.getElementById('sim-mount').addEventListener('input', function (e) {
+        const el = e.target;
+        const action = el.getAttribute('data-action');
+        const caret = el.selectionStart || 0;
+
+        if (action === 'inv-search') {
+          state.invSearch = el.value;
+          renderSimulator(el.id, caret);
+        } else if (action === 'pos-search') {
+          state.posSearch = el.value;
+          renderSimulator(el.id, caret);
+        } else if (action === 'input-qty') {
+          const id = Number(el.getAttribute('data-id'));
+          const line = state.cart.find(function (c) { return c.productId === id; });
+          if (!line) return;
+          line.rawQty = el.value;
+          line.qty = parseQty(el.value);
+          renderSimulator(el.id, caret);
+        } else if (action === 'input-delivery-addr') {
+          state.deliveryAddress = el.value;
+        } else if (action === 'input-delivery-km') {
+          state.deliveryKm = Math.max(0.5, parseFloat(el.value) || 0.5);
+          state.manualShippingFee = null; // reset override on distance change
+          renderSimulator(el.id, caret);
+        } else if (action === 'cash-input') {
+          state.cashInput = String(parseRp(el.value));
+          state.cashTouched = true;
+          renderSimulator(el.id, caret);
+        }
+      });
+
+      document.getElementById('sim-mount').addEventListener('submit', function (e) {
+        const form = e.target;
+        const action = form.getAttribute('data-action');
+        if (!action) return;
+        e.preventDefault();
+
+        if (action === 'submit-product-form') {
+          const name = (form.elements.name.value || '').trim();
+          const sell = parseRp(form.elements.sell.value);
+          const buy = parseRp(form.elements.buy.value);
+          const stock = parseQty(form.elements.stock.value);
+          const unit = (form.elements.unit.value || '').trim() || 'pcs';
+
+          if (!name || sell <= 0 || buy <= 0 || stock < 0) {
+            state.formError = 'Lengkapi Nama, Harga Jual, Modal, dan Stok.';
+            renderSimulator();
+            return;
+          }
+
+          if (state.editingProductId) {
+            const p = getProduct(state.editingProductId);
+            if (p) {
+              p.name = name;
+              p.sellingPrice = sell;
+              p.purchasePrice = buy;
+              p.stockQty = stock;
+              p.unit = unit;
+            }
+          } else {
+            state.products.push({
+              id: state.nextProductId++,
+              name: name,
+              unit: unit,
+              sellingPrice: sell,
+              purchasePrice: buy,
+              stockQty: stock
+            });
+          }
+
+          state.backupProducts = clone(state.products);
+          state.openMenuId = null;
+          state.editingProductId = null;
+          state.formError = '';
+          state.screen = 'inventory';
+          state.activePreset = 'inv-filled';
+          renderSimulator();
+          renderAllScreensBoard();
+        } else if (action === 'submit-delivery-config') {
+          state.deliveryConfig.tier1Fee = parseRp(form.elements.t1Fee.value);
+          state.deliveryConfig.tier2Fee = parseRp(form.elements.t2Fee.value);
+          state.deliveryConfig.tier3Fee = parseRp(form.elements.t3Fee.value);
+          state.deliveryConfig.extraPerKm = parseRp(form.elements.extraFee.value);
+          state.deliveryConfig.freeShippingMinSpend = parseRp(form.elements.freeMin.value);
+
+          announce('Tarif pengiriman berhasil diperbarui di SQLite lokal.');
+          state.screen = 'home';
+          state.activePreset = 'home';
+          renderSimulator();
+          renderAllScreensBoard();
+        }
+      });
+
+      document.getElementById('preset-buttons').addEventListener('click', function (e) {
+        const btn = e.target.closest('.preset-btn');
+        if (!btn) return;
+        applyPreset(btn.getAttribute('data-preset'));
+      });
+
+      const tabs = [document.getElementById('tab-sim'), document.getElementById('tab-board')];
+      const panels = [document.getElementById('panel-sim'), document.getElementById('panel-board')];
+
+      function activateTab(index, moveFocus) {
+        tabs.forEach(function (t, i) {
+          const selected = i === index;
+          t.setAttribute('aria-selected', selected ? 'true' : 'false');
+          t.setAttribute('tabindex', selected ? '0' : '-1');
+          panels[i].hidden = !selected;
+        });
+        if (index === 1) renderAllScreensBoard();
+        if (moveFocus) tabs[index].focus();
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          activateTab(index, false);
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activateTab(index === 0 ? 1 : 0, true);
+          }
+        });
+      });
+
+      renderSimulator();
+      renderAllScreensBoard();
+    })();
+  </script>
+</body>
+</html>
