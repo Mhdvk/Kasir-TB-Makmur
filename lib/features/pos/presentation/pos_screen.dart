@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos_ui/pos_ui.dart';
 import '../../../core/database/app_database.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency.dart';
 import '../../inventory/presentation/inventory_providers.dart';
 import 'payment_sheet.dart';
@@ -34,8 +34,9 @@ class _PosScreenState extends ConsumerState<PosScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       builder: (_) => const _CartDetailSheet(),
     );
@@ -54,21 +55,10 @@ class _PosScreenState extends ConsumerState<PosScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Kasir Penjualan',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-            ),
-            Text(
-              'TB Makmur - POS Material',
-              style: TextStyle(fontSize: 12, color: Colors.white70),
-            ),
-          ],
+        title: const PosAppBarTitle(
+          title: 'Kasir Penjualan',
+          subtitle: 'TB Makmur - POS Material',
         ),
-        backgroundColor: AppColors.navy,
-        foregroundColor: Colors.white,
         actions: [
           if (cartState.items.isNotEmpty)
             IconButton(
@@ -80,41 +70,21 @@ class _PosScreenState extends ConsumerState<PosScreen> {
               },
             ),
         ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(68),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            child: SearchBar(
-              controller: _searchController,
-              hintText: 'Cari material / semen / pasir...',
-              leading: const Icon(Icons.search, color: Colors.amber),
-              trailing: _searchQuery.isNotEmpty
-                  ? [
-                      IconButton(
-                        icon: const Icon(Icons.clear, size: 20),
-                        onPressed: () {
-                          _searchController.clear();
-                          setState(() => _searchQuery = '');
-                        },
-                      ),
-                    ]
-                  : null,
-              elevation: const WidgetStatePropertyAll(1.0),
-              backgroundColor: const WidgetStatePropertyAll(Colors.white),
-              onChanged: (val) {
-                setState(() => _searchQuery = val.trim().toLowerCase());
-              },
-            ),
-          ),
+        bottom: PosSearchAppBarBottom(
+          controller: _searchController,
+          hintText: 'Cari material...',
+          onChanged: (val) {
+            setState(() => _searchQuery = val.trim().toLowerCase());
+          },
         ),
       ),
       body: Column(
         children: [
-          // Segmented Control: Pilihan Mode Pengiriman (Bawa Sendiri vs Kirim Armada)
+          // Panel Mode Pengiriman & Nama Customer
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: const BoxDecoration(
-              color: Colors.white,
+              color: AppColors.surface,
               border: Border(bottom: BorderSide(color: AppColors.border)),
             ),
             child: Column(
@@ -145,46 +115,42 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
+                AppSpacing.vSm,
 
-                // Input Nama Pelanggan (Opsional)
                 TextFormField(
                   controller: _customerController,
-                  decoration: InputDecoration(
+                  style: AppFont.body,
+                  decoration: const InputDecoration(
                     isDense: true,
-                    labelText: 'Nama Pelanggan (Opsional)',
-                    hintText: 'Contoh: Bpk. Bambang / Toko Cahaya',
-                    prefixIcon: const Icon(Icons.person_outline, size: 20),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                    filled: true,
-                    fillColor: Colors.white,
+                    labelText: 'Nama Customer',
+                    hintText: 'Nama Customer...',
+                    prefixIcon: Icon(Icons.person_outline, size: 20),
                   ),
                   onChanged: (val) {
-                    ref.read(cartProvider.notifier).setCustomerName(val.trim().isEmpty ? 'Umum' : val.trim());
+                    ref
+                        .read(cartProvider.notifier)
+                        .setCustomerName(val.trim().isEmpty ? 'Umum' : val.trim());
                   },
                 ),
 
-                // Jika mode Kirim Armada, munculkan input jarak km & banner gratis ongkir
                 if (cartState.isDelivery) ...[
-                  const SizedBox(height: 8),
+                  AppSpacing.vSm,
                   Row(
                     children: [
-                      // Input Jarak (KM)
                       Expanded(
                         flex: 2,
                         child: TextFormField(
                           controller: _kmController,
-                          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                          decoration: InputDecoration(
+                          style: AppFont.body.copyWith(
+                            fontFeatures: AppFont.tabularNums,
+                          ),
+                          keyboardType:
+                              const TextInputType.numberWithOptions(decimal: true),
+                          decoration: const InputDecoration(
                             isDense: true,
                             labelText: 'Jarak (KM)',
                             suffixText: 'km',
-                            prefixIcon: const Icon(Icons.route_outlined, size: 20),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            filled: true,
-                            fillColor: Colors.white,
+                            prefixIcon: Icon(Icons.route_outlined, size: 20),
                           ),
                           onChanged: (val) {
                             final km = parseQty(val);
@@ -192,18 +158,23 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                           },
                         ),
                       ),
-                      const SizedBox(width: 8),
-
-                      // Badge Ongkir
+                      AppSpacing.hSm,
                       Expanded(
                         flex: 3,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 8,
+                          ),
                           decoration: BoxDecoration(
-                            color: isFreeShipping ? Colors.green.shade100 : Colors.amber.shade100,
-                            borderRadius: BorderRadius.circular(8),
+                            color: isFreeShipping
+                                ? AppColors.successSoft
+                                : AppColors.accentSoft,
+                            borderRadius: AppRadius.brSm,
                             border: Border.all(
-                              color: isFreeShipping ? Colors.green : Colors.amber.shade400,
+                              color: isFreeShipping
+                                  ? AppColors.success
+                                  : AppColors.accent,
                             ),
                           ),
                           child: Column(
@@ -213,10 +184,10 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                                 isFreeShipping
                                     ? 'GRATIS ONGKIR TOKO'
                                     : 'Ongkir: ${formatRp(shippingFee)}',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13,
-                                  color: isFreeShipping ? Colors.green.shade900 : Colors.amber.shade900,
+                                style: AppFont.priceSmall.copyWith(
+                                  color: isFreeShipping
+                                      ? AppColors.success
+                                      : AppColors.accent,
                                 ),
                               ),
                               Text(
@@ -225,10 +196,7 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                                     : (deliveryConfig != null
                                         ? 'Radius ${cartState.distanceKm} km'
                                         : 'Tarif armada toko'),
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  color: isFreeShipping ? Colors.green.shade800 : Colors.black54,
-                                ),
+                                style: AppFont.caption.copyWith(fontSize: 10.5),
                               ),
                             ],
                           ),
@@ -241,10 +209,12 @@ class _PosScreenState extends ConsumerState<PosScreen> {
             ),
           ),
 
-          // Daftar Produk Katalog
+          // Daftar Produk Katalog menggunakan PosItemCard
           Expanded(
             child: productsAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator(color: Colors.amber)),
+              loading: () => const Center(
+                child: CircularProgressIndicator(color: AppColors.accent),
+              ),
               error: (e, _) => Center(child: Text('Gagal memuat barang: $e')),
               data: (allProducts) {
                 final filtered = _searchQuery.isEmpty
@@ -254,49 +224,81 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                         .toList();
 
                 if (filtered.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.search_off, size: 56, color: Colors.grey.shade400),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Barang "$_searchQuery" tidak ditemukan',
-                          style: TextStyle(color: Colors.grey.shade600),
-                        ),
-                      ],
-                    ),
+                  return PosEmptyState(
+                    icon: Icons.search_off,
+                    message: 'Barang "$_searchQuery" tidak ditemukan',
                   );
                 }
 
                 return ListView.separated(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
                   itemCount: filtered.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 8),
+                  separatorBuilder: (_, __) => AppSpacing.vSm,
                   itemBuilder: (_, i) {
                     final product = filtered[i];
                     final inCart = cartState.items.firstWhere(
                       (item) => item.product.id == product.id,
                       orElse: () => CartItem(product: product, qty: 0),
                     );
+                    final isOutOfStock = product.stockQty <= 0;
+                    final isLowStock = product.stockQty <= product.minStock;
 
-                    return _PosProductCard(
-                      product: product,
-                      cartQty: inCart.qty,
-                      onAdd: () {
-                        if (product.stockQty <= inCart.qty) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text('Stok ${product.name} telah mencapai batas!'),
-                              backgroundColor: Colors.orange.shade800,
-                              duration: const Duration(seconds: 1),
+                    return PosItemCard(
+                      title: product.name,
+                      priceText: formatRp(product.sellingPrice),
+                      unit: product.unit,
+                      wholesaleInfo: (product.wholesaleMinQty > 0 &&
+                              product.wholesalePrice > 0)
+                          ? 'Grosir: ${formatRp(product.wholesalePrice)} (>= ${formatNum(product.wholesaleMinQty)} ${product.unit})'
+                          : null,
+                      inlineStockText: isOutOfStock
+                          ? 'Stok Habis'
+                          : 'Sisa: ${formatNum(product.stockQty)} ${product.unit}',
+                      isOutOfStock: isOutOfStock,
+                      isLowStock: isLowStock,
+                      onTap: isOutOfStock
+                          ? null
+                          : () => _showCustomQtyDialog(
+                                context,
+                                product,
+                                inCart.qty,
+                              ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (inCart.qty > 0) ...[
+                            PosCartQtyChip(
+                              label: '${formatNum(inCart.qty)} ${product.unit}',
+                              onTap: () => _showCustomQtyDialog(
+                                context,
+                                product,
+                                inCart.qty,
+                              ),
                             ),
-                          );
-                          return;
-                        }
-                        ref.read(cartProvider.notifier).addProduct(product, 1.0);
-                      },
-                      onCustomQty: () => _showCustomQtyDialog(context, product, inCart.qty),
+                            AppSpacing.hXs,
+                          ],
+                          PosAddIconButton(
+                            disabled: isOutOfStock,
+                            onPressed: () {
+                              if (product.stockQty <= inCart.qty) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Stok ${product.name} telah mencapai batas!',
+                                    ),
+                                    backgroundColor: AppColors.warning,
+                                    duration: const Duration(seconds: 1),
+                                  ),
+                                );
+                                return;
+                              }
+                              ref
+                                  .read(cartProvider.notifier)
+                                  .addProduct(product, 1.0);
+                            },
+                          ),
+                        ],
+                      ),
                     );
                   },
                 );
@@ -311,20 +313,20 @@ class _PosScreenState extends ConsumerState<PosScreen> {
           ? null
           : Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                color: Colors.white,
+              decoration: const BoxDecoration(
+                color: AppColors.surface,
+                border: Border(top: BorderSide(color: AppColors.border)),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black12,
                     blurRadius: 10,
-                    offset: const Offset(0, -3),
+                    offset: Offset(0, -3),
                   ),
                 ],
               ),
               child: SafeArea(
                 child: Row(
                   children: [
-                    // Info Ringkasan Keranjang
                     InkWell(
                       onTap: () => _showCartModal(context),
                       child: Column(
@@ -335,43 +337,27 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                             children: [
                               Text(
                                 '${cartState.items.length} Barang',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                ),
+                                style: AppFont.bodySemiBold,
                               ),
-                              const SizedBox(width: 4),
+                              AppSpacing.hXxs,
                               const Icon(Icons.expand_less, size: 18),
                             ],
                           ),
                           Text(
                             formatRp(grandTotal),
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.amber.shade900,
+                            style: AppFont.priceLarge.copyWith(
+                              color: AppColors.accent,
                             ),
                           ),
                         ],
                       ),
                     ),
                     const Spacer(),
-
-                    // Tombol Bayar
-                    FilledButton.icon(
+                    PosPrimaryButton(
+                      label: 'Bayar Tunai',
+                      icon: Icons.payments_outlined,
+                      height: 46,
                       onPressed: () => PaymentSheet.show(context),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: Colors.amber.shade800,
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      icon: const Icon(Icons.payments_outlined),
-                      label: const Text(
-                        'Bayar Tunai',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                      ),
                     ),
                   ],
                 ),
@@ -397,16 +383,21 @@ class _PosScreenState extends ConsumerState<PosScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Sisa stok fisik: ${formatNum(product.stockQty)} ${product.unit}'),
-            const SizedBox(height: 12),
+            Text(
+              'Sisa stok fisik: ${formatNum(product.stockQty)} ${product.unit}',
+              style: AppFont.caption.copyWith(
+                fontFeatures: AppFont.tabularNums,
+              ),
+            ),
+            AppSpacing.vMd,
             TextField(
               controller: controller,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
               autofocus: true,
               decoration: InputDecoration(
                 labelText: 'Jumlah Beli (${product.unit})',
                 helperText: 'Bisa desimal, misal 0.5 m3 atau 2.5 kg',
-                border: const OutlineInputBorder(),
               ),
             ),
           ],
@@ -426,13 +417,13 @@ class _PosScreenState extends ConsumerState<PosScreen> {
 
     if (qty != null && qty > 0) {
       if (qty > product.stockQty) {
-        if (mounted) {
+        if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
                 'Kuantitas melebihi stok tersedia (${formatNum(product.stockQty)} ${product.unit})',
               ),
-              backgroundColor: Colors.red.shade800,
+              backgroundColor: AppColors.danger,
             ),
           );
         }
@@ -440,156 +431,6 @@ class _PosScreenState extends ConsumerState<PosScreen> {
       }
       ref.read(cartProvider.notifier).updateQty(product.id, qty);
     }
-  }
-}
-
-class _PosProductCard extends StatelessWidget {
-  const _PosProductCard({
-    required this.product,
-    required this.cartQty,
-    required this.onAdd,
-    required this.onCustomQty,
-  });
-
-  final Product product;
-  final double cartQty;
-  final VoidCallback onAdd;
-  final VoidCallback onCustomQty;
-
-  @override
-  Widget build(BuildContext context) {
-    final isOutOfStock = product.stockQty <= 0;
-    final isLowStock = product.stockQty <= product.minStock;
-
-    return Card(
-      elevation: 0.8,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-        side: BorderSide(color: Colors.grey.shade200),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        child: Row(
-          children: [
-            // Ikon
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: isOutOfStock
-                    ? Colors.red.shade50
-                    : (isLowStock ? Colors.orange.shade50 : Colors.amber.shade50),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(
-                Icons.category_outlined,
-                color: isOutOfStock
-                    ? Colors.red
-                    : (isLowStock ? Colors.orange.shade800 : Colors.amber.shade800),
-              ),
-            ),
-            const SizedBox(width: 12),
-
-            // Nama & Harga
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    product.name,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Row(
-                    children: [
-                      Text(
-                        formatRp(product.sellingPrice),
-                        style: TextStyle(
-                          color: Colors.green.shade800,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                        ),
-                      ),
-                      Text(
-                        ' / ${product.unit}',
-                        style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
-                      ),
-                    ],
-                  ),
-                  if (product.wholesaleMinQty > 0 && product.wholesalePrice > 0) ...[
-                    const SizedBox(height: 2),
-                    Text(
-                      'Grosir: ${formatRp(product.wholesalePrice)} (>= ${formatNum(product.wholesaleMinQty)} ${product.unit})',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: Colors.amber.shade900,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 2),
-                  Text(
-                    isOutOfStock
-                        ? 'Stok Habis'
-                        : 'Sisa: ${formatNum(product.stockQty)} ${product.unit}',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: isOutOfStock
-                          ? Colors.red
-                          : (isLowStock ? Colors.orange.shade800 : Colors.grey.shade600),
-                      fontWeight: isLowStock ? FontWeight.bold : FontWeight.normal,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Tombol Tambah / Edit Qty
-            if (cartQty > 0) ...[
-              InkWell(
-                onTap: onCustomQty,
-                borderRadius: BorderRadius.circular(8),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.amber.shade100,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.amber.shade600),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.shopping_cart, size: 16, color: Colors.amber),
-                      const SizedBox(width: 4),
-                      Text(
-                        '${formatNum(cartQty)} ${product.unit}',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.amber.shade900,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 6),
-            ],
-
-            IconButton.filledTonal(
-              onPressed: isOutOfStock ? null : onAdd,
-              icon: const Icon(Icons.add, size: 20),
-              style: IconButton.styleFrom(
-                backgroundColor: isOutOfStock ? Colors.grey.shade200 : Colors.amber.shade100,
-                foregroundColor: isOutOfStock ? Colors.grey : Colors.amber.shade900,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }
 
@@ -611,38 +452,29 @@ class _CartDetailSheet extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Drag handle
-          Center(
-            child: Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-
+          const PosSheetHandle(),
+          AppSpacing.vMd,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 'Keranjang Belanja (${cartState.items.length})',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                style: AppFont.h2,
               ),
               TextButton(
                 onPressed: () {
                   ref.read(cartProvider.notifier).clear();
                   Navigator.pop(context);
                 },
-                child: const Text('Hapus Semua', style: TextStyle(color: Colors.red)),
+                child: Text(
+                  'Hapus Semua',
+                  style: AppFont.captionBold.copyWith(color: AppColors.danger),
+                ),
               ),
             ],
           ),
           const Divider(),
 
-          // Daftar Item Keranjang
           Expanded(
             child: ListView.separated(
               itemCount: cartState.items.length,
@@ -657,68 +489,60 @@ class _CartDetailSheet extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              item.product.name,
-                              style: const TextStyle(fontWeight: FontWeight.bold),
-                            ),
+                            Text(item.product.name, style: AppFont.bodySemiBold),
+                            AppSpacing.vXxs,
                             InkWell(
-                              onTap: () => _showPriceNegoDialog(context, ref, item),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
+                              onTap: () =>
+                                  _showPriceNegoDialog(context, ref, item),
+                              child: Wrap(
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                spacing: 6,
                                 children: [
                                   Text(
                                     '${formatRp(item.unitPrice)} / ${item.product.unit}',
-                                    style: TextStyle(
+                                    style: AppFont.caption.copyWith(
                                       color: item.customUnitPrice != null
-                                          ? Colors.blue.shade800
+                                          ? AppColors.info
                                           : (item.isWholesaleApplied
-                                              ? Colors.green.shade800
-                                              : Colors.grey.shade600),
-                                      fontWeight: (item.isWholesaleApplied || item.customUnitPrice != null)
-                                          ? FontWeight.bold
-                                          : FontWeight.normal,
-                                      fontSize: 12,
+                                              ? AppColors.success
+                                              : AppColors.textSecondary),
+                                      fontWeight: (item.isWholesaleApplied ||
+                                              item.customUnitPrice != null)
+                                          ? FontWeight.w600
+                                          : FontWeight.w400,
+                                      fontFeatures: AppFont.tabularNums,
                                     ),
                                   ),
-                                  const SizedBox(width: 4),
                                   if (item.isWholesaleApplied)
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                                      decoration: BoxDecoration(
-                                        color: Colors.green.shade100,
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                      child: const Text(
-                                        'Grosir',
-                                        style: TextStyle(fontSize: 10, color: Colors.green, fontWeight: FontWeight.bold),
-                                      ),
+                                    const PosStatusBadge(
+                                      label: 'Grosir',
+                                      foregroundColor: AppColors.success,
+                                      backgroundColor: AppColors.successSoft,
                                     ),
                                   if (item.customUnitPrice != null)
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                                      decoration: BoxDecoration(
-                                        color: Colors.blue.shade100,
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                      child: const Text(
-                                        'Nego',
-                                        style: TextStyle(fontSize: 10, color: Colors.blue, fontWeight: FontWeight.bold),
-                                      ),
+                                    const PosStatusBadge(
+                                      label: 'Nego',
+                                      foregroundColor: AppColors.info,
+                                      backgroundColor: AppColors.infoSoft,
                                     ),
-                                  const SizedBox(width: 4),
-                                  const Icon(Icons.edit, size: 12, color: Colors.grey),
+                                  const Icon(
+                                    Icons.edit_outlined,
+                                    size: 13,
+                                    color: AppColors.textSecondary,
+                                  ),
                                 ],
                               ),
                             ),
                           ],
                         ),
                       ),
-
-                      // Stepper Qty
                       Row(
                         children: [
                           IconButton(
-                            icon: const Icon(Icons.remove_circle_outline, size: 22),
+                            icon: const Icon(
+                              Icons.remove_circle_outline,
+                              size: 22,
+                            ),
                             onPressed: () {
                               ref
                                   .read(cartProvider.notifier)
@@ -727,10 +551,13 @@ class _CartDetailSheet extends ConsumerWidget {
                           ),
                           Text(
                             '${formatNum(item.qty)} ${item.product.unit}',
-                            style: const TextStyle(fontWeight: FontWeight.bold),
+                            style: AppFont.quantityBadge,
                           ),
                           IconButton(
-                            icon: const Icon(Icons.add_circle_outline, size: 22),
+                            icon: const Icon(
+                              Icons.add_circle_outline,
+                              size: 22,
+                            ),
                             onPressed: () {
                               if (item.qty >= item.product.stockQty) return;
                               ref
@@ -740,11 +567,10 @@ class _CartDetailSheet extends ConsumerWidget {
                           ),
                         ],
                       ),
-
-                      const SizedBox(width: 8),
+                      AppSpacing.hSm,
                       Text(
                         formatRp(item.subtotal),
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                        style: AppFont.priceSmall,
                       ),
                     ],
                   ),
@@ -754,60 +580,35 @@ class _CartDetailSheet extends ConsumerWidget {
           ),
 
           const Divider(),
-          // Rincian Ongkir & Subtotal
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text('Subtotal Material:'),
-              Text(formatRp(cartState.subtotalItems)),
-            ],
+          AppSpacing.vSm,
+          PosSummaryRow(
+            label: 'Subtotal Material:',
+            value: formatRp(cartState.subtotalItems),
           ),
           if (cartState.isDelivery) ...[
-            const SizedBox(height: 4),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('Ongkir Armada (${cartState.distanceKm} km):'),
-                Text(
-                  shippingFee == 0 ? 'GRATIS' : formatRp(shippingFee),
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: shippingFee == 0 ? Colors.green : Colors.black87,
-                  ),
-                ),
-              ],
+            AppSpacing.vXxs,
+            PosSummaryRow(
+              label: 'Ongkir Armada (${cartState.distanceKm} km):',
+              value: shippingFee == 0 ? 'GRATIS' : formatRp(shippingFee),
+              valueColor:
+                  shippingFee == 0 ? AppColors.success : AppColors.textPrimary,
             ),
           ],
-          const SizedBox(height: 6),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Total Tagihan:',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-              ),
-              Text(
-                formatRp(grandTotal),
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                  color: Colors.amber.shade900,
-                ),
-              ),
-            ],
+          AppSpacing.vXs,
+          PosSummaryRow(
+            label: 'Total Tagihan:',
+            value: formatRp(grandTotal),
+            isTotal: true,
           ),
-          const SizedBox(height: 12),
+          AppSpacing.vMd,
 
-          FilledButton(
+          PosPrimaryButton(
+            label: 'Lanjut ke Pembayaran',
+            icon: Icons.payments_outlined,
             onPressed: () {
               Navigator.pop(context);
               PaymentSheet.show(context);
             },
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.amber.shade800,
-              padding: const EdgeInsets.symmetric(vertical: 12),
-            ),
-            child: const Text('Lanjut ke Pembayaran', style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -831,25 +632,33 @@ class _CartDetailSheet extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Harga Normal: ${formatRp(item.product.sellingPrice)} / ${item.product.unit}'),
+            Text(
+              'Harga Normal: ${formatRp(item.product.sellingPrice)} / ${item.product.unit}',
+              style: AppFont.body.copyWith(fontFeatures: AppFont.tabularNums),
+            ),
             if (item.product.wholesaleMinQty > 0)
               Text(
                 'Harga Grosir: ${formatRp(item.product.wholesalePrice)} (min ${formatNum(item.product.wholesaleMinQty)} ${item.product.unit})',
-                style: const TextStyle(color: Colors.green),
+                style: AppFont.captionBold.copyWith(
+                  color: AppColors.success,
+                  fontFeatures: AppFont.tabularNums,
+                ),
               ),
             Text(
               'Batas Modal Toko: ${formatRp(item.product.purchasePrice)} (Rahasia)',
-              style: TextStyle(color: Colors.grey.shade600, fontSize: 12, fontStyle: FontStyle.italic),
+              style: AppFont.caption.copyWith(
+                fontStyle: FontStyle.italic,
+                fontFeatures: AppFont.tabularNums,
+              ),
             ),
-            const SizedBox(height: 12),
+            AppSpacing.vMd,
             TextField(
               controller: controller,
               keyboardType: TextInputType.number,
               autofocus: true,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Harga Satuan Disepakati *',
                 prefixText: 'Rp ',
-                border: const OutlineInputBorder(),
                 helperText: 'Tidak boleh di bawah modal toko',
               ),
             ),
@@ -859,10 +668,15 @@ class _CartDetailSheet extends ConsumerWidget {
           if (item.customUnitPrice != null)
             TextButton(
               onPressed: () {
-                ref.read(cartProvider.notifier).updateCustomPrice(item.product.id, null);
+                ref
+                    .read(cartProvider.notifier)
+                    .updateCustomPrice(item.product.id, null);
                 Navigator.pop(ctx);
               },
-              child: const Text('Reset Standar', style: TextStyle(color: Colors.orange)),
+              child: const Text(
+                'Reset Standar',
+                style: TextStyle(color: AppColors.warning),
+              ),
             ),
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -877,12 +691,14 @@ class _CartDetailSheet extends ConsumerWidget {
                     content: Text(
                       'Harga Rp ${formatNum(newPrice)} di bawah modal toko (${formatRp(item.product.purchasePrice)})! Toko akan rugi.',
                     ),
-                    backgroundColor: Colors.red.shade800,
+                    backgroundColor: AppColors.danger,
                   ),
                 );
                 return;
               }
-              ref.read(cartProvider.notifier).updateCustomPrice(item.product.id, newPrice);
+              ref
+                  .read(cartProvider.notifier)
+                  .updateCustomPrice(item.product.id, newPrice);
               Navigator.pop(ctx);
             },
             child: const Text('Simpan'),

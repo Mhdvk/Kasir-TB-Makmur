@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos_ui/pos_ui.dart';
 import '../../../core/utils/currency.dart';
 import '../../inventory/presentation/inventory_providers.dart';
 import '../data/checkout_repository.dart';
@@ -14,9 +15,9 @@ class PaymentSheet extends ConsumerStatefulWidget {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       builder: (_) => const PaymentSheet(),
     );
@@ -39,9 +40,7 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
   List<int> _generateDenominations(int total) {
     if (total <= 0) return [10000, 20000, 50000, 100000];
 
-    final list = <int>{total}; // Uang pas
-
-    // Tambahkan nominal bulat terdekat di atas total
+    final list = <int>{total};
     final steps = [20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000];
     for (final s in steps) {
       if (s > total) {
@@ -62,7 +61,7 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Uang tunai diterima masih kurang!'),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.danger,
         ),
       );
       return;
@@ -90,13 +89,10 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
         notes: cartState.notes.isEmpty ? null : cartState.notes,
       );
 
-      // Bersihkan keranjang kasir
       ref.read(cartProvider.notifier).clear();
 
       if (mounted) {
-        Navigator.pop(context); // Tutup payment sheet
-
-        // Tampilkan struk nota resmi TB Makmur
+        Navigator.pop(context);
         showDialog(
           context: context,
           barrierDismissible: false,
@@ -111,7 +107,7 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Gagal checkout: $e'),
-            backgroundColor: Colors.red.shade800,
+            backgroundColor: AppColors.danger,
           ),
         );
       }
@@ -142,57 +138,35 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Drag handle
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
+          const PosSheetHandle(),
+          AppSpacing.vLg,
 
-          // Total Tagihan
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Total Tagihan:',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-              ),
-              Text(
-                formatRp(grandTotal),
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.amber.shade900,
-                ),
-              ),
-            ],
+          PosSummaryRow(
+            label: 'Total Tagihan:',
+            value: formatRp(grandTotal),
+            isTotal: true,
           ),
-          const SizedBox(height: 16),
+          AppSpacing.vLg,
 
-          // Pilihan Cepat Nominal Uang
           const Text(
             'Pilihan Cepat Uang Diterima:',
-            style: TextStyle(fontSize: 13, color: Colors.grey),
+            style: AppFont.caption,
           ),
-          const SizedBox(height: 8),
+          AppSpacing.vSm,
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: denominations.map((val) {
               final isExact = val == grandTotal;
               return ActionChip(
-                backgroundColor: isExact ? Colors.amber.shade100 : Colors.grey.shade100,
+                backgroundColor: isExact ? AppColors.accentSoft : AppColors.slateBg,
+                side: BorderSide(
+                  color: isExact ? AppColors.accent : AppColors.border,
+                ),
                 label: Text(
                   isExact ? 'Uang Pas (${formatRp(val)})' : formatRp(val),
-                  style: TextStyle(
-                    fontWeight: isExact ? FontWeight.bold : FontWeight.w500,
-                    color: isExact ? Colors.amber.shade900 : Colors.black87,
+                  style: AppFont.quantityBadge.copyWith(
+                    color: isExact ? AppColors.accent : AppColors.textPrimary,
                   ),
                 ),
                 onPressed: () {
@@ -203,78 +177,46 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
               );
             }).toList(),
           ),
-          const SizedBox(height: 16),
+          AppSpacing.vLg,
 
-          // Input Manual Uang Diterima
           TextFormField(
             controller: _paidController,
+            style: AppFont.priceMedium.copyWith(color: AppColors.textPrimary),
             keyboardType: TextInputType.number,
             autofocus: true,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'Uang Tunai Diterima *',
               prefixText: 'Rp ',
               hintText: '0',
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
             ),
             onChanged: (v) => setState(() {}),
           ),
-          const SizedBox(height: 12),
+          AppSpacing.vMd,
 
-          // Kembalian
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
-              color: change >= 0 ? Colors.green.shade50 : Colors.red.shade50,
-              borderRadius: BorderRadius.circular(10),
+              color: change >= 0 ? AppColors.successSoft : AppColors.dangerSoft,
+              borderRadius: AppRadius.brMd,
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  change >= 0 ? 'Kembalian:' : 'Kurang:',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: change >= 0 ? Colors.green.shade800 : Colors.red.shade800,
-                  ),
-                ),
-                Text(
-                  formatRp(change >= 0 ? change : change.abs()),
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: change >= 0 ? Colors.green.shade800 : Colors.red.shade800,
-                  ),
-                ),
-              ],
+            child: PosSummaryRow(
+              label: change >= 0 ? 'Kembalian:' : 'Kurang:',
+              value: formatRp(change >= 0 ? change : change.abs()),
+              isTotal: true,
+              valueColor: change >= 0 ? AppColors.success : AppColors.danger,
             ),
           ),
-          const SizedBox(height: 20),
+          AppSpacing.vXl,
 
-          // Tombol Proses
-          SizedBox(
-            height: 50,
-            child: FilledButton.icon(
-              onPressed: (_isProcessing || currentPaid < grandTotal || grandTotal <= 0)
-                  ? null
-                  : () => _processCheckout(grandTotal),
-              style: FilledButton.styleFrom(
-                backgroundColor: Colors.amber.shade800,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              ),
-              icon: _isProcessing
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                    )
-                  : const Icon(Icons.print_outlined),
-              label: Text(
-                _isProcessing ? 'Memproses...' : 'Proses & Cetak Nota',
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-            ),
+          PosPrimaryButton(
+            label: 'Proses & Cetak Nota',
+            loadingLabel: 'Memproses...',
+            icon: Icons.print_outlined,
+            isLoading: _isProcessing,
+            onPressed: (currentPaid < grandTotal || grandTotal <= 0)
+                ? null
+                : () => _processCheckout(grandTotal),
           ),
         ],
       ),

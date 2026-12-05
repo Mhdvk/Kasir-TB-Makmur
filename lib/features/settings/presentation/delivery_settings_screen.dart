@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/theme/app_theme.dart';
+import 'package:pos_ui/pos_ui.dart';
 import '../../../core/utils/currency.dart';
 import '../../pos/presentation/pos_providers.dart';
 
@@ -104,15 +104,10 @@ class _DeliverySettingsScreenState extends ConsumerState<DeliverySettingsScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Tarif & Pengaturan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-            Text('Pengiriman Armada TB Makmur', style: TextStyle(fontSize: 12, color: Colors.white70)),
-          ],
+        title: const PosAppBarTitle(
+          title: 'Tarif & Pengaturan',
+          subtitle: 'Pengiriman Armada TB Makmur',
         ),
-        backgroundColor: AppColors.navy,
-        foregroundColor: Colors.white,
       ),
       body: configAsync.when(
         loading: () => const Center(child: CircularProgressIndicator(color: AppColors.accent)),
@@ -282,22 +277,12 @@ class _DeliverySettingsScreenState extends ConsumerState<DeliverySettingsScreen>
                 ),
                 const SizedBox(height: 24),
 
-                SizedBox(
-                  height: 48,
-                  child: FilledButton.icon(
-                    onPressed: _isSaving ? null : _saveConfig,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Colors.amber.shade800,
-                    ),
-                    icon: _isSaving
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                          )
-                        : const Icon(Icons.save),
-                    label: Text(_isSaving ? 'Menyimpan...' : 'Simpan Pengaturan Tarif'),
-                  ),
+                PosPrimaryButton(
+                  label: 'Simpan Pengaturan Tarif',
+                  loadingLabel: 'Menyimpan...',
+                  icon: Icons.save,
+                  isLoading: _isSaving,
+                  onPressed: _saveConfig,
                 ),
               ],
             ),

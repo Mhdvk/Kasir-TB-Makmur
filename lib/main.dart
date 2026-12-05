@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'core/theme/app_theme.dart';
-import 'core/widgets/app_svg_icons.dart';
+import 'package:pos_ui/pos_ui.dart';
 import 'features/home/presentation/home_screen.dart';
 import 'features/inventory/presentation/inventory_screen.dart';
 import 'features/pos/presentation/pos_screen.dart';
@@ -44,15 +42,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     }
   }
 
-  Widget _navSvgIcon(String svg, bool isSelected) {
-    final hex = isSelected ? '#EA580C' : '#64748B';
-    return SvgPicture.string(
-      svg.replaceAll('currentColor', hex),
-      width: 24,
-      height: 24,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -66,31 +55,49 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       ),
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surface,
           border: Border(top: BorderSide(color: AppColors.border, width: 1)),
         ),
         child: NavigationBar(
           height: 64,
-          backgroundColor: Colors.white,
+          backgroundColor: AppColors.surface,
           elevation: 0,
           selectedIndex: _currentIndex,
           onDestinationSelected: _setTab,
           indicatorColor: AppColors.accentSoft,
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-          destinations: [
+          destinations: const [
             NavigationDestination(
-              icon: _navSvgIcon(AppSvgIcons.posCashier, false),
-              selectedIcon: _navSvgIcon(AppSvgIcons.posCashier, true),
+              icon: PosSvgIcon(
+                AppSvgIcons.posCashier,
+                primaryColor: AppColors.textSecondary,
+              ),
+              selectedIcon: PosSvgIcon(
+                AppSvgIcons.posCashier,
+                primaryColor: AppColors.accent,
+              ),
               label: 'Kasir',
             ),
             NavigationDestination(
-              icon: _navSvgIcon(AppSvgIcons.homeNav, false),
-              selectedIcon: _navSvgIcon(AppSvgIcons.homeNav, true),
+              icon: PosSvgIcon(
+                AppSvgIcons.homeNav,
+                primaryColor: AppColors.textSecondary,
+              ),
+              selectedIcon: PosSvgIcon(
+                AppSvgIcons.homeNav,
+                primaryColor: AppColors.accent,
+              ),
               label: 'Beranda',
             ),
             NavigationDestination(
-              icon: _navSvgIcon(AppSvgIcons.stockNav, false),
-              selectedIcon: _navSvgIcon(AppSvgIcons.stockNav, true),
+              icon: PosSvgIcon(
+                AppSvgIcons.stockNav,
+                primaryColor: AppColors.textSecondary,
+              ),
+              selectedIcon: PosSvgIcon(
+                AppSvgIcons.stockNav,
+                primaryColor: AppColors.accent,
+              ),
               label: 'Stok',
             ),
           ],

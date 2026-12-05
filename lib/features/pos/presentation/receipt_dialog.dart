@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:pos_ui/pos_ui.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/utils/currency.dart';
 import '../../printing/data/pdf_receipt_service.dart';
@@ -77,15 +78,12 @@ class ReceiptDialog extends StatelessWidget {
                   Expanded(
                     child: Text(
                       sale.receiptNo,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13,
-                      ),
+                      style: AppFont.invoiceCodeBold,
                     ),
                   ),
                   Text(
                     dateFormat.format(sale.createdAt),
-                    style: const TextStyle(fontSize: 12, color: Colors.grey),
+                    style: AppFont.caption,
                   ),
                 ],
               ),
@@ -133,16 +131,12 @@ class ReceiptDialog extends StatelessWidget {
                           children: [
                             Text(
                               item.productName,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13,
-                              ),
+                              style: AppFont.bodySemiBold.copyWith(fontSize: 13),
                             ),
                             Text(
                               '${formatNum(item.qty)} ${item.unit} x ${formatRp(item.unitPrice)}',
-                              style: TextStyle(
-                                color: Colors.grey.shade600,
-                                fontSize: 12,
+                              style: AppFont.caption.copyWith(
+                                fontFeatures: AppFont.tabularNums,
                               ),
                             ),
                           ],
@@ -150,10 +144,7 @@ class ReceiptDialog extends StatelessWidget {
                       ),
                       Text(
                         formatRp(item.subtotal),
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
-                        ),
+                        style: AppFont.priceSmall,
                       ),
                     ],
                   ),
@@ -169,7 +160,7 @@ class ReceiptDialog extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Expanded(child: Text('Subtotal Barang:')),
-                  Text(formatRp(sale.subtotal)),
+                  Text(formatRp(sale.subtotal), style: AppFont.priceSmall),
                 ],
               ),
               if (sale.shippingFee > 0 || sale.deliveryMode == 'delivery') ...[
@@ -180,9 +171,10 @@ class ReceiptDialog extends StatelessWidget {
                     const Expanded(child: Text('Ongkos Kirim Armada:')),
                     Text(
                       sale.shippingFee == 0 ? 'GRATIS' : formatRp(sale.shippingFee),
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: sale.shippingFee == 0 ? Colors.green : Colors.black87,
+                      style: AppFont.priceSmall.copyWith(
+                        color: sale.shippingFee == 0
+                            ? AppColors.success
+                            : AppColors.textPrimary,
                       ),
                     ),
                   ],
@@ -195,15 +187,14 @@ class ReceiptDialog extends StatelessWidget {
                   const Expanded(
                     child: Text(
                       'TOTAL TAGIHAN:',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                      style: AppFont.sectionTitle,
                     ),
                   ),
                   Text(
                     formatRp(sale.total),
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
+                    style: AppFont.priceLarge.copyWith(
                       fontSize: 16,
-                      color: Colors.amber.shade900,
+                      color: AppColors.accent,
                     ),
                   ),
                 ],
@@ -213,7 +204,7 @@ class ReceiptDialog extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Expanded(child: Text('Tunai Diterima:')),
-                  Text(formatRp(sale.paid)),
+                  Text(formatRp(sale.paid), style: AppFont.priceSmall),
                 ],
               ),
               Row(
@@ -222,14 +213,13 @@ class ReceiptDialog extends StatelessWidget {
                   const Expanded(
                     child: Text(
                       'Kembalian:',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style: AppFont.bodySemiBold,
                     ),
                   ),
                   Text(
                     formatRp(sale.change),
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.green,
+                    style: AppFont.priceSmall.copyWith(
+                      color: AppColors.success,
                     ),
                   ),
                 ],

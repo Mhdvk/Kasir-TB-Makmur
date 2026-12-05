@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos_ui/pos_ui.dart';
 import '../../../core/database/app_database.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency.dart';
 import 'inventory_providers.dart';
 
@@ -167,9 +167,9 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEdit ? 'Edit Produk' : 'Tambah Produk Baru'),
-        backgroundColor: AppColors.navy,
-        foregroundColor: Colors.white,
+        title: PosAppBarTitle(
+          title: isEdit ? 'Edit Produk' : 'Tambah Produk Baru',
+        ),
       ),
       body: Form(
         key: _formKey,
@@ -371,27 +371,12 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
             const SizedBox(height: 32),
 
             // Tombol Simpan
-            SizedBox(
-              height: 50,
-              child: FilledButton.icon(
-                onPressed: _isSaving ? null : _saveProduct,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.accent,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                ),
-                icon: _isSaving
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                      )
-                    : const Icon(Icons.save),
-                label: Text(
-                  _isSaving ? 'Menyimpan...' : (isEdit ? 'Simpan Perubahan' : 'Tambahkan Produk'),
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-              ),
+            PosPrimaryButton(
+              label: isEdit ? 'Simpan Perubahan' : 'Tambahkan Produk',
+              loadingLabel: 'Menyimpan...',
+              icon: Icons.save,
+              isLoading: _isSaving,
+              onPressed: _saveProduct,
             ),
           ],
         ),

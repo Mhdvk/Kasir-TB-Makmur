@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/app_svg_icons.dart';
+import 'package:pos_ui/pos_ui.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, required this.nextScreen});
@@ -64,28 +62,20 @@ class _SplashScreenState extends State<SplashScreen>
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SvgPicture.string(
+                  const PosSvgIcon(
                     AppSvgIcons.brandLogo,
-                    width: 84,
-                    height: 84,
+                    size: 84,
                   ),
-                  const SizedBox(height: 20),
+                  AppSpacing.vXl,
                   const Text(
                     'TB MAKMUR',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 2.2,
-                    ),
+                    style: AppTypography.brandHero,
                   ),
-                  const SizedBox(height: 6),
-                  const Text(
+                  AppSpacing.vXs,
+                  Text(
                     'POS & MATERIAL BANGUNAN',
-                    style: TextStyle(
-                      color: Color(0xFF94A3B8),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                    style: AppTypography.captionBold.copyWith(
+                      color: AppColors.textMuted,
                       letterSpacing: 1.5,
                     ),
                   ),
@@ -97,24 +87,22 @@ class _SplashScreenState extends State<SplashScreen>
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.navyLight,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: const Color(0xFF334155),
-                      ),
+                      borderRadius: AppRadius.brXxl,
+                      border: Border.all(color: AppColors.navyBorder),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.offline_bolt,
                           size: 14,
                           color: AppColors.accent,
                         ),
-                        SizedBox(width: 6),
+                        AppSpacing.hXs,
                         Text(
                           'Offline Ready',
-                          style: TextStyle(
-                            color: Color(0xFFCBD5E1),
+                          style: AppTypography.caption.copyWith(
+                            color: AppColors.textSubtleOnDark,
                             fontSize: 11,
                             fontWeight: FontWeight.w500,
                           ),
