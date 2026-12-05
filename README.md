@@ -1,17 +1,21 @@
-# pos_toko
-
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Kasir TB Makmur (POS Toko)
+An offline-first Flutter point-of-sale application for TB Makmur, a building-materials store. The app records transactions, building-material stock, delivery fees, and receipt printing without depending on an internet connection.
+Features
+Local SQLite database with Drift, decimal stock quantities, and low-stock warnings
+Automatic retail and wholesale pricing
+Tiered delivery fees per kilometer
+Direct receipt printing to Bluetooth thermal printers (ESC/POS)
+Receipt sharing in PDF format
+Tech Stack
+Flutter
+Dart
+Riverpod
+Drift (SQLite)
+ESC/POS Thermal
+PDF
+Running the Project
+flutter pub get
+flutter run
+Additional Documentation
+STRUKTUR.md — project structure
+WIREFRAMES.md — interface wireframes
